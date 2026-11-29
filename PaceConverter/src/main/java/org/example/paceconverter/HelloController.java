@@ -2,6 +2,7 @@ package org.example.paceconverter;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import org.jetbrains.annotations.NotNull;
 
 public class HelloController
 {
@@ -234,19 +235,19 @@ public class HelloController
     txtSpeed.setText(getSpeedString(speed));
   }
 
-  private void setPace(MinutesAndSeconds minutesAndSeconds)
+  private void setPace(@NotNull MinutesAndSeconds minutesAndSeconds)
   {
     txtPaceMin.setText(getMinutesString(minutesAndSeconds));
     txtPaceSec.setText(getSecondsString(minutesAndSeconds));
   }
 
-  private void setSummerLapPace(MinutesAndSeconds minutesAndSeconds)
+  private void setSummerLapPace(@NotNull MinutesAndSeconds minutesAndSeconds)
   {
     txtSummerLapMin.setText(getMinutesString(minutesAndSeconds));
     txtSummerLapSec.setText(getSecondsString(minutesAndSeconds));
   }
 
-  private void setWinterLapPace(MinutesAndSeconds minutesAndSeconds)
+  private void setWinterLapPace(@NotNull MinutesAndSeconds minutesAndSeconds)
   {
     txtWinterLapMin.setText(getMinutesString(minutesAndSeconds));
     txtWinterLapSec.setText(getSecondsString(minutesAndSeconds));
@@ -257,12 +258,12 @@ public class HelloController
     return speed > 0 ? String.format(DOUBLE_FORMAT, speed) : "";
   }
 
-  private static String getMinutesString(MinutesAndSeconds minutesAndSeconds)
+  private static String getMinutesString(@NotNull MinutesAndSeconds minutesAndSeconds)
   {
     return !minutesAndSeconds.isEmpty() ? String.valueOf(minutesAndSeconds.getMinutes()) : "";
   }
 
-  private static String getSecondsString(MinutesAndSeconds minutesAndSeconds)
+  private static String getSecondsString(@NotNull MinutesAndSeconds minutesAndSeconds)
   {
     return !minutesAndSeconds.isEmpty() ? String.valueOf(minutesAndSeconds.getSeconds()) : "";
   }

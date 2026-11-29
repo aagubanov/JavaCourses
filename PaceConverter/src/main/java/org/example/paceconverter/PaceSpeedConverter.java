@@ -1,5 +1,7 @@
 package org.example.paceconverter;
 
+import org.jetbrains.annotations.NotNull;
+
 public class PaceSpeedConverter
 {
   private static final int SECONDS_PER_HOUR = 3600;
@@ -39,7 +41,7 @@ public class PaceSpeedConverter
     return new MinutesAndSeconds(secondsPerLap);
   }
 
-  public static double paceToSpeed(MinutesAndSeconds minutesAndSeconds)
+  public static double paceToSpeed(@NotNull MinutesAndSeconds minutesAndSeconds)
   {
     if (minutesAndSeconds.isEmpty())
     {
@@ -50,7 +52,7 @@ public class PaceSpeedConverter
     return SECONDS_PER_HOUR / (double)secondsPerKm;
   }
 
-  public static MinutesAndSeconds paceToSummerLap(MinutesAndSeconds minutesAndSeconds)
+  public static MinutesAndSeconds paceToSummerLap(@NotNull MinutesAndSeconds minutesAndSeconds)
   {
     int totalSeconds = minutesAndSeconds.getTotalSeconds();
     int secondsPerLap = (int)(totalSeconds * SUMMER_LAP_TO_KM);
@@ -58,7 +60,7 @@ public class PaceSpeedConverter
     return new MinutesAndSeconds(secondsPerLap);
   }
 
-  public static MinutesAndSeconds paceToWinterLap(MinutesAndSeconds minutesAndSeconds)
+  public static MinutesAndSeconds paceToWinterLap(@NotNull MinutesAndSeconds minutesAndSeconds)
   {
     int totalSeconds = minutesAndSeconds.getTotalSeconds();
     int secondsPerLap = (int)(totalSeconds * WINTER_LAP_TO_KM);
@@ -66,7 +68,7 @@ public class PaceSpeedConverter
     return new MinutesAndSeconds(secondsPerLap);
   }
 
-  public static double summerLapToSpeed(MinutesAndSeconds minutesAndSeconds)
+  public static double summerLapToSpeed(@NotNull MinutesAndSeconds minutesAndSeconds)
   {
     if (minutesAndSeconds.isEmpty())
     {
@@ -77,19 +79,19 @@ public class PaceSpeedConverter
     return SECONDS_PER_HOUR / (double)secondsPerKm;
   }
 
-  public static MinutesAndSeconds summerLapToPace(MinutesAndSeconds minutesAndSeconds)
+  public static MinutesAndSeconds summerLapToPace(@NotNull MinutesAndSeconds minutesAndSeconds)
   {
     int secondsPerKm = (int)(minutesAndSeconds.getTotalSeconds() / SUMMER_LAP_TO_KM);
     return new MinutesAndSeconds(secondsPerKm);
   }
 
-  public static MinutesAndSeconds summerLapToWinterLap(MinutesAndSeconds minutesAndSeconds)
+  public static MinutesAndSeconds summerLapToWinterLap(@NotNull MinutesAndSeconds minutesAndSeconds)
   {
     int secondsPerLap = (int)(minutesAndSeconds.getTotalSeconds() * WINTER_LAP_TO_KM / SUMMER_LAP_TO_KM);
     return new MinutesAndSeconds(secondsPerLap);
   }
 
-  public static double winterLapToSpeed(MinutesAndSeconds minutesAndSeconds)
+  public static double winterLapToSpeed(@NotNull MinutesAndSeconds minutesAndSeconds)
   {
     if (minutesAndSeconds.isEmpty())
     {
@@ -100,13 +102,13 @@ public class PaceSpeedConverter
     return SECONDS_PER_HOUR / (double)secondsPerKm;
   }
 
-  public static MinutesAndSeconds winterLapToPace(MinutesAndSeconds minutesAndSeconds)
+  public static MinutesAndSeconds winterLapToPace(@NotNull MinutesAndSeconds minutesAndSeconds)
   {
     int secondsPerKm = (int)(minutesAndSeconds.getTotalSeconds() / WINTER_LAP_TO_KM);
     return new MinutesAndSeconds(secondsPerKm);
   }
 
-  public static MinutesAndSeconds winterLapToSummerLap(MinutesAndSeconds minutesAndSeconds)
+  public static MinutesAndSeconds winterLapToSummerLap(@NotNull MinutesAndSeconds minutesAndSeconds)
   {
     int secondsPerLap = (int)(minutesAndSeconds.getTotalSeconds() * SUMMER_LAP_TO_KM / WINTER_LAP_TO_KM);
     return new MinutesAndSeconds(secondsPerLap);
