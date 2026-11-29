@@ -22,6 +22,16 @@ public class MinutesAndSeconds
     totalSeconds = minutes * SECONDS_PER_MINUTE + seconds;
   }
 
+  public static MinutesAndSeconds empty()
+  {
+    return new MinutesAndSeconds(0, 0);
+  }
+
+  public boolean isEmpty()
+  {
+    return minutes == 0 && seconds == 0;
+  }
+
   public int getMinutes()
   {
     return minutes;

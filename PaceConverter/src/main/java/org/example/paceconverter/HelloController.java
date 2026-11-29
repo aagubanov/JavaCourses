@@ -5,10 +5,10 @@ import javafx.scene.control.*;
 
 public class HelloController
 {
-  private final String SPEED_VALUE_REGEX = "\\d*([.,]\\d*)?";
-  private final String MINUTES_VALUE_REGEX = "\\d*";
-  private final String SECONDS_VALUE_REGEX = "([0-5]?\\d)?";
-  private final String DOUBLE_FORMAT = "%.1f";
+  private final static String SPEED_VALUE_REGEX = "\\d*([.,]\\d*)?";
+  private final static String MINUTES_VALUE_REGEX = "\\d*";
+  private final static String SECONDS_VALUE_REGEX = "([0-5]?\\d)?";
+  private final static String DOUBLE_FORMAT = "%.1f";
 
   @FXML
   private Button btnCalculate;
@@ -220,35 +220,50 @@ public class HelloController
   private double readDoubleValue(TextField field)
   {
     String text = field.getText().trim().replace(',', '.');
-    return Double.parseDouble(text);
+    return !text.isEmpty() ? Double.parseDouble(text) : 0;
   }
 
   private int readIntegerValue(TextField field)
   {
     String text = field.getText().trim();
-    return Integer.parseInt(text);
+    return !text.isEmpty() ? Integer.parseInt(text) : 0;
   }
 
   private void setSpeed(double speed)
   {
-    txtSpeed.setText(String.format(DOUBLE_FORMAT, speed));
+    txtSpeed.setText(getSpeedString(speed));
   }
 
   private void setPace(MinutesAndSeconds minutesAndSeconds)
   {
-    txtPaceMin.setText(String.valueOf(minutesAndSeconds.getMinutes()));
-    txtPaceSec.setText(String.valueOf(minutesAndSeconds.getSeconds()));
+    txtPaceMin.setText(getMinutesString(minutesAndSeconds));
+    txtPaceSec.setText(getSecondsString(minutesAndSeconds));
   }
 
   private void setSummerLapPace(MinutesAndSeconds minutesAndSeconds)
   {
-    txtSummerLapMin.setText(String.valueOf(minutesAndSeconds.getMinutes()));
-    txtSummerLapSec.setText(String.valueOf(minutesAndSeconds.getSeconds()));
+    txtSummerLapMin.setText(getMinutesString(minutesAndSeconds));
+    txtSummerLapSec.setText(getSecondsString(minutesAndSeconds));
   }
 
   private void setWinterLapPace(MinutesAndSeconds minutesAndSeconds)
   {
-    txtWinterLapMin.setText(String.valueOf(minutesAndSeconds.getMinutes()));
-    txtWinterLapSec.setText(String.valueOf(minutesAndSeconds.getSeconds()));
+    txtWinterLapMin.setText(getMinutesString(minutesAndSeconds));
+    txtWinterLapSec.setText(getSecondsString(minutesAndSeconds));
+  }
+
+  private static String getSpeedString(double speed)
+  {
+    return speed > 0 ? String.format(DOUBLE_FORMAT, speed) : "";
+  }
+
+  private static String getMinutesString(MinutesAndSeconds minutesAndSeconds)
+  {
+    return !minutesAndSeconds.isEmpty() ? String.valueOf(minutesAndSeconds.getMinutes()) : "";
+  }
+
+  private static String getSecondsString(MinutesAndSeconds minutesAndSeconds)
+  {
+    return !minutesAndSeconds.isEmpty() ? String.valueOf(minutesAndSeconds.getSeconds()) : "";
   }
 }
