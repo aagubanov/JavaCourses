@@ -1,0 +1,22 @@
+.route-start-dot
+{
+  -fx-fill: #FFD700;
+  -fx-stroke: #3E2723;
+  -fx-stroke-width: 0.4;
+  -fx-scale-x: 5.0;
+  -fx-scale-y: 5.0;
+}
+
+.route-dot
+{
+  -fx-fill: rgba(92, 61, 40, 0.85);
+  -fx-scale-x: 3.0;
+  -fx-scale-y: 3.0;
+}
+
+.route-line
+{
+  -fx-stroke: rgba(92, 61, 40, 0.75);
+  -fx-stroke-width: 2.0;
+  -fx-stroke-line-cap: round;
+}

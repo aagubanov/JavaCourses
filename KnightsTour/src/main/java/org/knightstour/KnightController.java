@@ -7,8 +7,12 @@ import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.Pane;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Circle;
+import javafx.scene.shape.Line;
 import javafx.util.Duration;
 
 import java.util.List;
@@ -51,6 +55,9 @@ public class KnightController
 
   @FXML
   private StackPane knightField;
+
+  @FXML
+  private Pane overlay;
 
   @FXML
   public void initialize()
@@ -123,16 +130,21 @@ public class KnightController
     PauseTransition initialDelay = new PauseTransition(Duration.millis(delayMs));
     initialDelay.setOnFinished(e ->
     {
-      setMaskVisibility(start.row(), start.column(), true);
-      setFieldLabel(start.row(), start.column(), String.valueOf(1));
+      int column = start.column();
+      int row = start.row();
+
+      setMaskVisibility(row, column, true);
+      setFieldLabel(row, column, String.valueOf(1));
+      drawDot(row, column, "route-start-dot");
     });
 
     animation.getChildren().add(initialDelay);
 
     for (int i = 1; i < tour.size(); i++)
     {
+      Position previous = tour.get(i-1);
       Position next = tour.get(i);
-      String moveNumber = String.valueOf(i + 1);
+      String fieldNumber = String.valueOf(i + 1);
 
       TranslateTransition move = new TranslateTransition(Duration.millis(moveMs), knightField);
       move.setToX(next.column() * cellSize);
@@ -141,8 +153,13 @@ public class KnightController
       PauseTransition delay = new PauseTransition(Duration.millis(delayMs));
       delay.setOnFinished(e ->
       {
-        setMaskVisibility(next.row(), next.column(), true);
-        setFieldLabel(next.row(), next.column(), moveNumber);
+        int column = next.column();
+        int row = next.row();
+
+        setMaskVisibility(row, column, true);
+        setFieldLabel(row, column, fieldNumber);
+        drawLine(previous.row(), previous.column(), row, column);
+        drawDot(row, column, "route-dot");
       });
 
       animation.getChildren().addAll(move, delay);
@@ -159,5 +176,36 @@ public class KnightController
   private void setFieldLabel(int row, int column, String text)
   {
     moveLabels[row][column].setText(text);
+  }
+
+  private void drawLine(int fromRow, int fromColumn, int toRow, int toColumn)
+  {
+    double halfSize = cellSize / 2;
+
+    double startX = fromColumn * cellSize + halfSize;
+    double startY = fromRow * cellSize + halfSize;
+    double endX = toColumn * cellSize + halfSize;
+    double endY = toRow * cellSize + halfSize;
+
+    Line line = new Line(startX, startY, endX, endY);
+    line.getStyleClass().add("route-line");
+
+    Circle dot = new Circle(endX, endY, 1);
+    dot.getStyleClass().add("route-dot");;
+
+    overlay.getChildren().add(0, line);
+    overlay.getChildren().add(1, dot);
+  }
+
+  private void drawDot(int row, int column, String styleClass)
+  {
+    double halfSize = cellSize / 2.0;
+    double centerX = column * cellSize + halfSize;
+    double centerY = row * cellSize + halfSize;
+
+    Circle dot = new Circle(centerX, centerY, 1.0);
+    dot.getStyleClass().add(styleClass);
+
+    overlay.getChildren().addFirst(dot);
   }
 }
