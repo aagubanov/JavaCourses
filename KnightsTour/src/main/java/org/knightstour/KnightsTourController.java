@@ -10,7 +10,6 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
-import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Line;
 import javafx.util.Duration;
@@ -18,10 +17,14 @@ import javafx.util.Duration;
 import java.util.List;
 import java.util.Objects;
 
-public class KnightController
+public class KnightsTourController
 {
   private static final int BOARD_DIMENSION = 8;
   private static final double DEFAULT_CELL_SIZE = 60;
+
+  private static final String START_DOT_STYLE = "route-start-dot";
+  private static final String DOT_STYLE  = "route-dot";
+  private static final String LINE_STYLE = "route-line";
 
   private double cellSize;
 
@@ -44,8 +47,8 @@ public class KnightController
     new Position(3, 4), new Position(1, 5), new Position(0, 7), new Position(2, 6)
   );
 
-  private final Region[][] maskedFields = new Region[BOARD_DIMENSION][BOARD_DIMENSION];
-  private final Label[][] moveLabels = new Label[BOARD_DIMENSION][BOARD_DIMENSION];
+  private final Region[][] fieldMasks = new Region[BOARD_DIMENSION][BOARD_DIMENSION];
+  private final Label[][] fieldLabels = new Label[BOARD_DIMENSION][BOARD_DIMENSION];
 
   @FXML
   public GridPane mask;
@@ -63,10 +66,7 @@ public class KnightController
   public void initialize()
   {
     cellSize = readCellSize();
-
-    initializeMasks();
-    initializeLabels();
-    initializeKnightPosition(7, 0);
+    initializeArrays();
 
     playRoute(KnightsTourFromA1, 500, 500);
   }
@@ -79,6 +79,12 @@ public class KnightController
       DEFAULT_CELL_SIZE;
   }
 
+  private void initializeArrays()
+  {
+    initializeMasks();
+    initializeLabels();
+  }
+
   private void initializeMasks()
   {
     for (Node node : mask.getChildren())
@@ -88,7 +94,7 @@ public class KnightController
         int column = Objects.requireNonNullElse(GridPane.getColumnIndex(fieldMask), 0);
         int row = Objects.requireNonNullElse(GridPane.getRowIndex(fieldMask), 0);
 
-        maskedFields[row][column] = fieldMask;
+        fieldMasks[row][column] = fieldMask;
       }
     }
   }
@@ -106,18 +112,12 @@ public class KnightController
         {
           if (child instanceof Label label)
           {
-            moveLabels[row][column] = label;
+            fieldLabels[row][column] = label;
             break;
           }
         }
       }
     }
-  }
-
-  public void initializeKnightPosition(int row, int col)
-  {
-    knightField.setTranslateX(col * cellSize);
-    knightField.setTranslateY(row * cellSize);
   }
 
   private void playRoute(List<Position> tour, double delayMs, double moveMs)
@@ -135,7 +135,7 @@ public class KnightController
 
       setMaskVisibility(row, column, true);
       setFieldLabel(row, column, String.valueOf(1));
-      drawDot(row, column, "route-start-dot");
+      drawDot(row, column, START_DOT_STYLE);
     });
 
     animation.getChildren().add(initialDelay);
@@ -159,7 +159,7 @@ public class KnightController
         setMaskVisibility(row, column, true);
         setFieldLabel(row, column, fieldNumber);
         drawLine(previous.row(), previous.column(), row, column);
-        drawDot(row, column, "route-dot");
+        drawDot(row, column, DOT_STYLE);
       });
 
       animation.getChildren().addAll(move, delay);
@@ -168,14 +168,20 @@ public class KnightController
     animation.play();
   }
 
+  public void initializeKnightPosition(int row, int col)
+  {
+    knightField.setTranslateX(col * cellSize);
+    knightField.setTranslateY(row * cellSize);
+  }
+
   private void setMaskVisibility(int row, int column, boolean isVisible)
   {
-    maskedFields[row][column].setVisible(isVisible);
+    fieldMasks[row][column].setVisible(isVisible);
   }
 
   private void setFieldLabel(int row, int column, String text)
   {
-    moveLabels[row][column].setText(text);
+    fieldLabels[row][column].setText(text);
   }
 
   private void drawLine(int fromRow, int fromColumn, int toRow, int toColumn)
@@ -188,7 +194,7 @@ public class KnightController
     double endY = toRow * cellSize + halfSize;
 
     Line line = new Line(startX, startY, endX, endY);
-    line.getStyleClass().add("route-line");
+    line.getStyleClass().add(LINE_STYLE);
 
     overlay.getChildren().addFirst(line);
   }
