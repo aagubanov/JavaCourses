@@ -3,6 +3,6 @@ module org.example.knightstour {
   requires javafx.fxml;
 
 
-  opens org.example.knightstour to javafx.fxml;
-  exports org.example.knightstour;
+  opens org.knightstour to javafx.fxml;
+  exports org.knightstour;
 }

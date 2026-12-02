@@ -1,4 +1,4 @@
-package org.example.knightstour;
+package org.knightstour;
 
 import javafx.application.Application;
 
