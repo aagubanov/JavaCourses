@@ -1,10 +1,12 @@
 package org.knightstour;
 
+import javafx.animation.Animation;
 import javafx.animation.PauseTransition;
 import javafx.animation.SequentialTransition;
 import javafx.animation.TranslateTransition;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
@@ -28,7 +30,7 @@ public class KnightsTourController
 
   private double cellSize;
 
-  public static final List<Position> KnightsTourFromA1 = List.of(
+  private static final List<Position> KnightsTourFromA1 = List.of(
     new Position(7, 0), new Position(5, 1), new Position(7, 2), new Position(6, 0),
     new Position(4, 1), new Position(2, 0), new Position(0, 1), new Position(1, 3),
     new Position(0, 5), new Position(1, 7), new Position(3, 6), new Position(5, 7),
@@ -47,28 +49,39 @@ public class KnightsTourController
     new Position(3, 4), new Position(1, 5), new Position(0, 7), new Position(2, 6)
   );
 
+  private static final Position START_POSITION = KnightsTourFromA1.getFirst();
+
   private final Region[][] fieldMasks = new Region[BOARD_DIMENSION][BOARD_DIMENSION];
   private final Label[][] fieldLabels = new Label[BOARD_DIMENSION][BOARD_DIMENSION];
+
+  SequentialTransition animation = new SequentialTransition();
+
+  @FXML
+  public Button btnStart;
+
+  @FXML
+  public Button btnPause;
+
+  @FXML
+  public Button btnStop;
 
   @FXML
   public GridPane mask;
 
   @FXML
-  private GridPane chessboard;
+  public GridPane chessboard;
 
   @FXML
-  private StackPane knightField;
+  public StackPane knightField;
 
   @FXML
-  private Pane overlay;
+  public Pane overlay;
 
   @FXML
   public void initialize()
   {
     cellSize = readCellSize();
     initializeArrays();
-
-    playRoute(KnightsTourFromA1, 500, 500);
   }
 
   private double readCellSize()
@@ -123,9 +136,7 @@ public class KnightsTourController
   private void playRoute(List<Position> tour, double delayMs, double moveMs)
   {
     Position start = tour.getFirst();
-    initializeKnightPosition(start.row(), start.column());
-
-    SequentialTransition animation = new SequentialTransition();
+    initializeKnightPosition();
 
     PauseTransition initialDelay = new PauseTransition(Duration.millis(delayMs));
     initialDelay.setOnFinished(e ->
@@ -165,13 +176,15 @@ public class KnightsTourController
       animation.getChildren().addAll(move, delay);
     }
 
+    bindAnimationButtons(animation);
     animation.play();
   }
 
-  public void initializeKnightPosition(int row, int col)
+  public void initializeKnightPosition()
   {
-    knightField.setTranslateX(col * cellSize);
-    knightField.setTranslateY(row * cellSize);
+    knightField.setTranslateX(START_POSITION.column() * cellSize);
+    knightField.setTranslateY(START_POSITION.row() * cellSize);
+    knightField.setVisible(true);
   }
 
   private void setMaskVisibility(int row, int column, boolean isVisible)
@@ -209,5 +222,84 @@ public class KnightsTourController
     dot.getStyleClass().add(styleClass);
 
     overlay.getChildren().addFirst(dot);
+  }
+
+  @FXML
+  private void onStartClick()
+  {
+    if (animation.getStatus() == Animation.Status.PAUSED)
+    {
+      animation.play();
+    }
+    else
+    {
+      playRoute(KnightsTourFromA1, 500, 500);
+    }
+  }
+
+  @FXML
+  private void onPauseClick()
+  {
+    if (animation.getStatus() == Animation.Status.RUNNING)
+    {
+      animation.pause();
+    }
+  }
+
+  @FXML
+  private void onStopClick()
+  {
+    animation.stop();
+
+    resetFieldMasks();
+    resetFieldLabels();
+    resetAllLines();
+    initializeKnightPosition();
+    updateButtonStates(Animation.Status.STOPPED);
+  }
+
+  private void bindAnimationButtons(Animation animation)
+  {
+    animation.statusProperty().addListener((obs, oldStatus, newStatus) -> updateButtonStates(newStatus));
+    updateButtonStates(animation.getStatus());
+  }
+
+  private void updateButtonStates(Animation.Status status)
+  {
+    boolean isRunning = (status == Animation.Status.RUNNING);
+    boolean isPaused  = (status == Animation.Status.PAUSED);
+
+    btnStart.setDisable(isRunning);
+    btnPause.setDisable(!isRunning);
+    btnStop.setDisable(!isRunning && !isPaused);
+
+    btnStart.getTooltip().setText(isPaused ? "Продолжить" : "Старт");
+  }
+
+  private void resetFieldMasks()
+  {
+    for (int row = 0; row < BOARD_DIMENSION; row++)
+    {
+      for (int column = 0; column < BOARD_DIMENSION; column++)
+      {
+        setMaskVisibility(row, column, false);
+      }
+    }
+  }
+
+  private void resetFieldLabels()
+  {
+    for (int row = 0; row < BOARD_DIMENSION; row++)
+    {
+      for (int column = 0; column < BOARD_DIMENSION; column++)
+      {
+        setFieldLabel(row, column, "");
+      }
+    }
+  }
+
+  private void resetAllLines()
+  {
+    overlay.getChildren().removeIf(node -> node != knightField);
   }
 }
