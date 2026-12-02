@@ -5,6 +5,7 @@ import javafx.animation.SequentialTransition;
 import javafx.animation.TranslateTransition;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
+import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
@@ -40,6 +41,7 @@ public class KnightController
   );
 
   private final Region[][] maskedFields = new Region[BOARD_DIMENSION][BOARD_DIMENSION];
+  private final Label[][] moveLabels = new Label[BOARD_DIMENSION][BOARD_DIMENSION];
 
   @FXML
   public GridPane mask;
@@ -55,7 +57,8 @@ public class KnightController
   {
     cellSize = readCellSize();
 
-    initializeMask();
+    initializeMasks();
+    initializeLabels();
     initializeKnightPosition(7, 0);
 
     playRoute(KnightsTourFromA1, 500, 500);
@@ -69,7 +72,7 @@ public class KnightController
       DEFAULT_CELL_SIZE;
   }
 
-  private void initializeMask()
+  private void initializeMasks()
   {
     for (Node node : mask.getChildren())
     {
@@ -79,6 +82,27 @@ public class KnightController
         int row = Objects.requireNonNullElse(GridPane.getRowIndex(fieldMask), 0);
 
         maskedFields[row][column] = fieldMask;
+      }
+    }
+  }
+
+  private void initializeLabels()
+  {
+    for (Node node : chessboard.getChildren())
+    {
+      if (node instanceof StackPane cell)
+      {
+        int column = Objects.requireNonNullElse(GridPane.getColumnIndex(cell), 0);
+        int row = Objects.requireNonNullElse(GridPane.getRowIndex(cell), 0);
+
+        for (Node child : cell.getChildren())
+        {
+          if (child instanceof Label label)
+          {
+            moveLabels[row][column] = label;
+            break;
+          }
+        }
       }
     }
   }
@@ -97,26 +121,43 @@ public class KnightController
     SequentialTransition animation = new SequentialTransition();
 
     PauseTransition initialDelay = new PauseTransition(Duration.millis(delayMs));
-    initialDelay.setOnFinished(e -> maskedFields[start.row()][start.column()].setVisible(true));
+    initialDelay.setOnFinished(e ->
+    {
+      setMaskVisibility(start.row(), start.column(), true);
+      setFieldLabel(start.row(), start.column(), String.valueOf(1));
+    });
+
     animation.getChildren().add(initialDelay);
 
     for (int i = 1; i < tour.size(); i++)
     {
-      Position previous = tour.get(i - 1);
       Position next = tour.get(i);
+      String moveNumber = String.valueOf(i + 1);
 
       TranslateTransition move = new TranslateTransition(Duration.millis(moveMs), knightField);
-      move.setFromX(previous.column() * cellSize);
-      move.setFromY(previous.row() * cellSize);
       move.setToX(next.column() * cellSize);
       move.setToY(next.row() * cellSize);
 
       PauseTransition delay = new PauseTransition(Duration.millis(delayMs));
-      delay.setOnFinished(e -> maskedFields[next.row()][next.column()].setVisible(true));
+      delay.setOnFinished(e ->
+      {
+        setMaskVisibility(next.row(), next.column(), true);
+        setFieldLabel(next.row(), next.column(), moveNumber);
+      });
 
       animation.getChildren().addAll(move, delay);
     }
 
     animation.play();
+  }
+
+  private void setMaskVisibility(int row, int column, boolean isVisible)
+  {
+    maskedFields[row][column].setVisible(isVisible);
+  }
+
+  private void setFieldLabel(int row, int column, String text)
+  {
+    moveLabels[row][column].setText(text);
   }
 }
