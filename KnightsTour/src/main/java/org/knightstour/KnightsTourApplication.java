@@ -14,7 +14,7 @@ public class KnightsTourApplication extends Application
   {
     FXMLLoader fxmlLoader = new FXMLLoader(KnightsTourApplication.class.getResource("knights-tour.fxml"));
     Scene scene = new Scene(fxmlLoader.load());
-    stage.setTitle("Knight's tour");
+    stage.setTitle("Обход конём шахматной доски");
     stage.setScene(scene);
     stage.show();
 
