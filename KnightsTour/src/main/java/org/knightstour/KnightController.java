@@ -190,11 +190,7 @@ public class KnightController
     Line line = new Line(startX, startY, endX, endY);
     line.getStyleClass().add("route-line");
 
-    Circle dot = new Circle(endX, endY, 1);
-    dot.getStyleClass().add("route-dot");;
-
-    overlay.getChildren().add(0, line);
-    overlay.getChildren().add(1, dot);
+    overlay.getChildren().addFirst(line);
   }
 
   private void drawDot(int row, int column, String styleClass)
