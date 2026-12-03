@@ -102,6 +102,7 @@ public class KnightsTourController
   {
     cellSize = readCellSize();
     setupControls();
+    bindAnimationButtons(animation);
     initializeArrays();
   }
 
@@ -226,6 +227,7 @@ public class KnightsTourController
       drawDot(row, column, START_DOT_STYLE);
     });
 
+    animation.getChildren().clear();
     animation.getChildren().add(initialDelay);
 
     for (int i = 1; i < tour.size(); i++)
@@ -253,7 +255,6 @@ public class KnightsTourController
       animation.getChildren().addAll(move, delay);
     }
 
-    bindAnimationButtons(animation);
     animation.play();
   }
 
