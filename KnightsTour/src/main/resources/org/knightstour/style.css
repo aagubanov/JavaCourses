@@ -20,3 +20,14 @@
   -fx-stroke-width: 2.0;
   -fx-stroke-line-cap: round;
 }
+
+.color-picker .color-picker-label
+{
+  -fx-content-display: graphic-only;
+  -fx-padding: 0 4 0 0;
+}
+
+.color-picker
+{
+  -fx-padding: 2 2 2 6;
+}

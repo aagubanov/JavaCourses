@@ -6,8 +6,7 @@ import javafx.animation.SequentialTransition;
 import javafx.animation.TranslateTransition;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
+import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.Region;
@@ -23,6 +22,7 @@ public class KnightsTourController
 {
   private static final int BOARD_DIMENSION = 8;
   private static final double DEFAULT_CELL_SIZE = 60;
+  private static final double DEFAULT_MOVE_TIME = 500.0;
 
   private static final String START_DOT_STYLE = "route-start-dot";
   private static final String DOT_STYLE  = "route-dot";
@@ -66,6 +66,24 @@ public class KnightsTourController
   public Button btnStop;
 
   @FXML
+  public Label lblStepTime;
+
+  @FXML
+  public Slider sldStepTime;
+
+  @FXML
+  public CheckBox chkHighlightCells;
+
+  @FXML
+  public ColorPicker cPickerMask;
+
+  @FXML
+  public CheckBox chkShowNumbers;
+
+  @FXML
+  public CheckBox chkDrawLines;
+
+  @FXML
   public GridPane mask;
 
   @FXML
@@ -81,6 +99,7 @@ public class KnightsTourController
   public void initialize()
   {
     cellSize = readCellSize();
+    setupControls();
     initializeArrays();
   }
 
@@ -90,6 +109,18 @@ public class KnightsTourController
       !chessboard.getColumnConstraints().isEmpty() ?
       chessboard.getColumnConstraints().getFirst() .getPrefWidth() :
       DEFAULT_CELL_SIZE;
+  }
+
+  private void setupControls()
+  {
+    sldStepTime.valueProperty().addListener((obs, oldVal, newVal) ->
+    {
+      double stepDuration = newVal.doubleValue();
+      lblStepTime.setText(String.format("Время на ход: %d мс", (int)stepDuration));
+      animation.setRate(DEFAULT_MOVE_TIME / stepDuration);
+    });
+
+    animation.setRate(DEFAULT_MOVE_TIME / sldStepTime.getValue());
   }
 
   private void initializeArrays()
@@ -133,12 +164,14 @@ public class KnightsTourController
     }
   }
 
-  private void playRoute(List<Position> tour, double delayMs, double moveMs)
+  private void playRoute(List<Position> tour)
   {
     Position start = tour.getFirst();
     initializeKnightPosition();
 
-    PauseTransition initialDelay = new PauseTransition(Duration.millis(delayMs));
+    double moveTime = DEFAULT_MOVE_TIME;
+    PauseTransition initialDelay = new PauseTransition(Duration.millis(moveTime));
+
     initialDelay.setOnFinished(e ->
     {
       int column = start.column();
@@ -157,11 +190,11 @@ public class KnightsTourController
       Position next = tour.get(i);
       String fieldNumber = String.valueOf(i + 1);
 
-      TranslateTransition move = new TranslateTransition(Duration.millis(moveMs), knightField);
+      TranslateTransition move = new TranslateTransition(Duration.millis(moveTime), knightField);
       move.setToX(next.column() * cellSize);
       move.setToY(next.row() * cellSize);
 
-      PauseTransition delay = new PauseTransition(Duration.millis(delayMs));
+      PauseTransition delay = new PauseTransition(Duration.millis(moveTime));
       delay.setOnFinished(e ->
       {
         int column = next.column();
@@ -233,7 +266,7 @@ public class KnightsTourController
     }
     else
     {
-      playRoute(KnightsTourFromA1, 500, 500);
+      playRoute(KnightsTourFromA1);
     }
   }
 
