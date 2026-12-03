@@ -2,6 +2,7 @@ module org.example.knightstour
 {
   requires javafx.controls;
   requires javafx.fxml;
+  requires java.sql;
 
   exports org.knightstour.application;
   opens org.knightstour.application to javafx.fxml;
