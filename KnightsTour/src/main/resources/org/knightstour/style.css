@@ -85,3 +85,44 @@
   -fx-stroke-width: 2.0;
   -fx-stroke-line-cap: round;
 }
+
+.bottom-bar
+{
+  -fx-background-color: #f4f4f4;
+  -fx-padding: 12 20 12 20;
+  -fx-spacing: 16;
+  -fx-border-color: #e0e0e0;
+  -fx-border-width: 1 0 0 0;
+}
+
+.action-button
+{
+  -fx-background-color: #ffffff;
+  -fx-border-color: #B58863;
+  -fx-border-width: 1.5;
+  -fx-border-radius: 4;
+  -fx-background-radius: 4;
+  -fx-text-fill: #3e2723;
+  -fx-font-weight: bold;
+  -fx-font-size: 13px;
+  -fx-padding: 7 18 7 18;
+  -fx-cursor: hand;
+}
+
+.action-button:hover
+{
+  -fx-background-color: #F2E6D5;
+  -fx-border-color: #7A5230;
+}
+
+.action-button:pressed
+{
+  -fx-background-color: #B58863;
+  -fx-text-fill: #ffffff;
+}
+
+.action-button:disabled
+{
+  -fx-opacity: 0.5;
+  -fx-cursor: default;
+}

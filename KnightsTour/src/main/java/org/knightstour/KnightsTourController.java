@@ -58,6 +58,15 @@ public class KnightsTourController
   @FXML
   private StackPane knightField;
 
+  @FXML
+  public Button btnLoad;
+
+  @FXML
+  public Button btnInput;
+
+  @FXML
+  public Button btnSave;
+
   private ChessboardView chessboardView;
   private final SequentialTransition animation = new SequentialTransition();
 
@@ -177,5 +186,23 @@ public class KnightsTourController
     btnStop.setDisable(!isRunning && !isPaused);
 
     btnStart.getTooltip().setText(isPaused ? "Продолжить" : "Старт");
+  }
+
+  @FXML
+  private void onLoadClick()
+  {
+
+  }
+
+  @FXML
+  private void onInputClick()
+  {
+
+  }
+
+  @FXML
+  private void onSaveClick()
+  {
+
   }
 }
