@@ -17,10 +17,9 @@ import org.knightstour.model.Position;
 
 import java.util.Objects;
 
-import static org.knightstour.model.KnightsTourModel.BOARD_DIMENSION;
-
 public class ChessboardView
 {
+  private static final int BOARD_DIMENSION = 8;
   private static final double DEFAULT_CELL_SIZE = 60;
 
   private static final String START_DOT_STYLE = "tour-start-dot";

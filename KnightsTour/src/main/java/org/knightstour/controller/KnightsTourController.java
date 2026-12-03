@@ -13,6 +13,7 @@ import javafx.scene.paint.Color;
 import javafx.stage.Window;
 import javafx.util.Duration;
 import org.knightstour.datamodel.TourDataModel;
+import org.knightstour.datamodel.TourRecord;
 import org.knightstour.model.KnightsTourModel;
 import org.knightstour.model.Position;
 import org.knightstour.view.ChessboardView;
@@ -78,6 +79,7 @@ public class KnightsTourController
   private final SequentialTransition animation = new SequentialTransition();
 
   private ChessboardView chessboardView;
+  private boolean isTourLoaded = false;
 
   @FXML
   public void initialize()
@@ -190,7 +192,7 @@ public class KnightsTourController
     boolean isRunning = (status == Animation.Status.RUNNING);
     boolean isPaused  = (status == Animation.Status.PAUSED);
 
-    btnStart.setDisable(isRunning);
+    btnStart.setDisable(!isTourLoaded || isRunning);
     btnPause.setDisable(!isRunning);
     btnStop.setDisable(!isRunning && !isPaused);
 
@@ -200,7 +202,38 @@ public class KnightsTourController
   @FXML
   private void onLoadClick()
   {
+    Window owner = btnLoad.getScene().getWindow();
+    List<TourRecord> tours;
 
+    try
+    {
+      tours = tourDataModel.selectAll();
+    }
+    catch (SQLException e)
+    {
+      TourDialogView.showAlert(owner, Alert.AlertType.ERROR, "Ошибка базы данных", "Не удалось получить список маршрутов: " + e.getMessage());
+      return;
+    }
+
+    TourDialogView.showLoadDialog(owner, tours).ifPresent(selectedName ->
+    {
+      try {
+        tourDataModel.selectByName(selectedName).ifPresent(route ->
+        {
+          animation.stop();
+          KnightsTourModel.setTour(route.path());
+          chessboardView.resetBoard(route.path().getFirst());
+
+          isTourLoaded = true;
+          updateButtonStates(animation.getStatus());
+          btnSave.setDisable(false);
+        });
+      }
+      catch (SQLException e)
+      {
+        TourDialogView.showAlert(owner, Alert.AlertType.ERROR, "Ошибка загрузки", "Не удалось загрузить маршрут: " + e.getMessage());
+      }
+    });
   }
 
   @FXML

@@ -12,10 +12,16 @@ public class TourDataModel
 {
   private static final String CONNECTION_STRING  = "jdbc:sqlite:data/KnightTours.db";
 
-  private static final String SELECT_ALL = "SELECT name, isClosed, isSymmetric FROM tours ORDER BY name ASC";
-  private static final String SELECT_SINGLE = "SELECT 1 FROM tours WHERE name = ? LIMIT 1";
-  private static final String SELECT_BY_NAME = "SELECT name, isClosed, isSymmetric, path FROM tours WHERE name = ?";
-  private static final String INSERT = "INSERT INTO tours (name, isClosed, isSymmetric, path) VALUES (?, ?, ?, ?)";
+  private static final String TABLE_NAME = "tours";
+  private static final String NAME_FIELD = "name";
+  private static final String IS_CLOSED_FIELD = "isClosed";
+  private static final String IS_SYMMETRIC_FIELD = "isSymmetric";
+  private static final String PATH_FIELD = "path";
+
+  private static final String SELECT_ALL = String.format("SELECT %s, %s, %s FROM %s ORDER BY %s ASC", NAME_FIELD, IS_CLOSED_FIELD, IS_SYMMETRIC_FIELD, TABLE_NAME, NAME_FIELD);
+  private static final String SELECT_SINGLE = String.format("SELECT 1 FROM %s WHERE %s = ? LIMIT 1", TABLE_NAME, NAME_FIELD);
+  private static final String SELECT_BY_NAME = String.format("SELECT %s, %s, %s, %s FROM %s WHERE %s = ?", NAME_FIELD, IS_CLOSED_FIELD, IS_SYMMETRIC_FIELD, PATH_FIELD, TABLE_NAME, NAME_FIELD);
+  private static final String INSERT = String.format("INSERT INTO %s (%s, %s, %s, %s) VALUES (?, ?, ?, ?)", TABLE_NAME, NAME_FIELD, IS_CLOSED_FIELD, IS_SYMMETRIC_FIELD, PATH_FIELD);
 
   private static final String DELIMITER = ",";
 
@@ -33,9 +39,9 @@ public class TourDataModel
     {
       while (resultSet.next())
       {
-        String name = resultSet.getString("name");
-        boolean isClosed = resultSet.getInt("is_closed") == 1;
-        boolean isSymmetric = resultSet.getInt("is_symmetric") == 1;
+        String name = resultSet.getString(NAME_FIELD);
+        boolean isClosed = resultSet.getInt(IS_CLOSED_FIELD) == 1;
+        boolean isSymmetric = resultSet.getInt(IS_SYMMETRIC_FIELD) == 1;
         List<Position> tour = List.of();
 
         result.add(new TourRecord(name, isClosed, isSymmetric, tour));
@@ -70,9 +76,9 @@ public class TourDataModel
       {
         if (resultSet.next())
         {
-          boolean isClosed = resultSet.getInt("is_closed") == 1;
-          boolean isSymmetric = resultSet.getInt("is_symmetric") == 1;
-          List<Position> path = deserializePath(resultSet.getString("path"));
+          boolean isClosed = resultSet.getInt(IS_CLOSED_FIELD) == 1;
+          boolean isSymmetric = resultSet.getInt(IS_SYMMETRIC_FIELD) == 1;
+          List<Position> path = deserializePath(resultSet.getString(PATH_FIELD));
 
           return Optional.of(new TourRecord(name, isClosed, isSymmetric, path));
         }

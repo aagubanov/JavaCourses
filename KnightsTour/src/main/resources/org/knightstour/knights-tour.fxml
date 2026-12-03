@@ -33,7 +33,7 @@
    <top>
       <VBox>
          <ToolBar>
-            <Button fx:id="btnStart" styleClass=".toolbar-icon" onAction="#onStartClick">
+            <Button fx:id="btnStart" styleClass=".toolbar-icon" onAction="#onStartClick" disable="true">
                <graphic>
                   <Polygon points="0.0,0.0, 14.0,7.0, 0.0,14.0" />
                </graphic>
@@ -283,7 +283,7 @@
       <HBox alignment="CENTER" styleClass="bottom-bar" BorderPane.alignment="CENTER">
          <Button fx:id="btnLoad" text="Загрузить" styleClass="action-button" onAction="#onLoadClick" />
          <Button fx:id="btnInput" text="Ввести" styleClass="action-button" onAction="#onInputClick" />
-         <Button fx:id="btnSave" text="Сохранить" styleClass="action-button" onAction="#onSaveClick" disable="false" />
+         <Button fx:id="btnSave" text="Сохранить" styleClass="action-button" onAction="#onSaveClick" disable="true" />
       </HBox>
    </bottom>
 </BorderPane>
