@@ -1,13 +1,15 @@
-.control-button
+.tool-bar .button
 {
-  -fx-min-width: 60px;
-  -fx-pref-width: 60px;
-  -fx-min-height: 60px;
-  -fx-pref-height: 60px;
+  -fx-min-width: 40px;
+  -fx-pref-width: 40px;
+  -fx-min-height: 40px;
+  -fx-pref-height: 40px;
 }
 
-.control-icon {
-    -fx-fill: #333333;
+.tool-bar .button Polygon,
+.tool-bar .button Rectangle
+{
+  -fx-fill: #333333;
 }
 
 .settings-bar

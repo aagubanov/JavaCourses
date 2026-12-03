@@ -36,13 +36,13 @@
    <top>
       <VBox>
          <ToolBar>
-            <Button fx:id="btnStart" prefWidth="40" minHeight="40.0" prefHeight="40.0" onAction="#onStartClick">
+            <Button fx:id="btnStart" onAction="#onStartClick">
                <graphic>
                   <Polygon fill="#333333" points="0.0,0.0, 14.0,7.0, 0.0,14.0" />
                </graphic>
                <tooltip><Tooltip text="Старт"/></tooltip>
             </Button>
-            <Button fx:id="btnPause" prefWidth="40" minHeight="40.0" prefHeight="40.0" onAction="#onPauseClick" disable="true">
+            <Button fx:id="btnPause" onAction="#onPauseClick" disable="true">
                <graphic>
                   <HBox spacing="4.0" alignment="CENTER">
                      <Rectangle width="4.0" height="14.0" fill="#333333" />
@@ -51,7 +51,7 @@
                </graphic>
                <tooltip><Tooltip text="Пауза"/></tooltip>
             </Button>
-            <Button fx:id="btnStop" prefWidth="40" minHeight="40.0" prefHeight="40.0" onAction="#onStopClick" disable="true">
+            <Button fx:id="btnStop" onAction="#onStopClick" disable="true">
                <graphic>
                   <Rectangle width="14.0" height="14.0" fill="#333333" />
                </graphic>
