@@ -11,7 +11,6 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.text.Font?>
 
 <?import javafx.scene.control.ToolBar?>
 <?import javafx.scene.control.Button?>
@@ -24,36 +23,34 @@
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.ColorPicker?>
-<?import javafx.scene.paint.Color?>
+
 <BorderPane stylesheets="@style.css"
             maxHeight="-Infinity"
             maxWidth="-Infinity"
-            prefHeight="480.0"
-            prefWidth="480.0"
             xmlns="http://javafx.com/javafx/27.0.1.1"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="org.knightstour.KnightsTourController">
    <top>
       <VBox>
          <ToolBar>
-            <Button fx:id="btnStart" onAction="#onStartClick">
+            <Button fx:id="btnStart" styleClass=".toolbar-icon" onAction="#onStartClick">
                <graphic>
-                  <Polygon fill="#333333" points="0.0,0.0, 14.0,7.0, 0.0,14.0" />
+                  <Polygon points="0.0,0.0, 14.0,7.0, 0.0,14.0" />
                </graphic>
                <tooltip><Tooltip text="Старт"/></tooltip>
             </Button>
-            <Button fx:id="btnPause" onAction="#onPauseClick" disable="true">
+            <Button fx:id="btnPause" styleClass=".toolbar-icon" onAction="#onPauseClick" disable="true">
                <graphic>
                   <HBox spacing="4.0" alignment="CENTER">
-                     <Rectangle width="4.0" height="14.0" fill="#333333" />
-                     <Rectangle width="4.0" height="14.0" fill="#333333" />
+                     <Rectangle width="4.0" height="14.0" />
+                     <Rectangle width="4.0" height="14.0" />
                   </HBox>
                </graphic>
                <tooltip><Tooltip text="Пауза"/></tooltip>
             </Button>
-            <Button fx:id="btnStop" onAction="#onStopClick" disable="true">
+            <Button fx:id="btnStop" styleClass=".toolbar-icon" onAction="#onStopClick" disable="true">
                <graphic>
-                  <Rectangle width="14.0" height="14.0" fill="#333333" />
+                  <Rectangle width="14.0" height="14.0" />
                </graphic>
                <tooltip><Tooltip text="Стоп"/></tooltip>
             </Button>
@@ -178,7 +175,7 @@
             <StackPane styleClass="dark-cell"  GridPane.columnIndex="6" GridPane.rowIndex="7"><Label StackPane.alignment="TOP_LEFT" /></StackPane>
             <StackPane styleClass="light-cell" GridPane.columnIndex="7" GridPane.rowIndex="7"><Label StackPane.alignment="TOP_LEFT" /></StackPane>
          </GridPane>
-         <GridPane fx:id="mask" mouseTransparent="true" prefHeight="480.0" prefWidth="480.0">
+         <GridPane fx:id="mask" mouseTransparent="true">
             <columnConstraints>
                <ColumnConstraints minWidth="60.0" prefWidth="60.0" />
                <ColumnConstraints minWidth="60.0" prefWidth="60.0" />
@@ -272,7 +269,7 @@
             <Region visible="false" GridPane.columnIndex="6" GridPane.rowIndex="7" />
             <Region visible="false" GridPane.columnIndex="7" GridPane.rowIndex="7" />
          </GridPane>
-         <Pane fx:id="overlay" mouseTransparent="true" prefHeight="200.0" prefWidth="200.0">
+         <Pane fx:id="overlay" mouseTransparent="true">
             <StackPane fx:id="knightField" maxHeight="60.0" maxWidth="60.0" minHeight="60.0" minWidth="60.0" prefHeight="60.0" prefWidth="60.0" visible="false">
                <ImageView fitHeight="46.0" fitWidth="46.0" pickOnBounds="true" preserveRatio="true">
                   <Image url="@WhiteKnight.png" />
