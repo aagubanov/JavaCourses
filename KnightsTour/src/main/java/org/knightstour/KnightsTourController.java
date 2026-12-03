@@ -72,10 +72,10 @@ public class KnightsTourController
   public Slider sldStepTime;
 
   @FXML
-  public CheckBox chkHighlightCells;
+  public CheckBox chkHighlightFields;
 
   @FXML
-  public ColorPicker cPickerMask;
+  public ColorPicker clpMask;
 
   @FXML
   public CheckBox chkShowNumbers;
@@ -121,6 +121,9 @@ public class KnightsTourController
     });
 
     animation.setRate(DEFAULT_MOVE_TIME / sldStepTime.getValue());
+
+    mask.visibleProperty().bind(chkHighlightFields.selectedProperty());
+    clpMask.disableProperty().bind(chkHighlightFields.selectedProperty().not());
   }
 
   private void initializeArrays()
