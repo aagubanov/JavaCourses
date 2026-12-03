@@ -1,4 +1,4 @@
-package org.knightstour;
+package org.knightstour.application;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -12,7 +12,7 @@ public class KnightsTourApplication extends Application
   @Override
   public void start(Stage stage) throws IOException
   {
-    FXMLLoader fxmlLoader = new FXMLLoader(KnightsTourApplication.class.getResource("knights-tour.fxml"));
+    FXMLLoader fxmlLoader = new FXMLLoader(KnightsTourApplication.class.getResource("/org/knightstour/knights-tour.fxml"));
     Scene scene = new Scene(fxmlLoader.load());
     stage.setTitle("Обход конём шахматной доски");
     stage.setScene(scene);

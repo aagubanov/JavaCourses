@@ -1,4 +1,4 @@
-package org.knightstour;
+package org.knightstour.model;
 
 import java.util.List;
 

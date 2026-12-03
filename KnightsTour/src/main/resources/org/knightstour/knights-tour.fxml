@@ -29,7 +29,7 @@
             maxWidth="-Infinity"
             xmlns="http://javafx.com/javafx/27.0.1.1"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="org.knightstour.KnightsTourController">
+            fx:controller="org.knightstour.controller.KnightsTourController">
    <top>
       <VBox>
          <ToolBar>

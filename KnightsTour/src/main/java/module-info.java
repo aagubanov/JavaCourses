@@ -1,8 +1,16 @@
-module org.example.knightstour {
+module org.example.knightstour
+{
   requires javafx.controls;
   requires javafx.fxml;
 
-
-  opens org.knightstour to javafx.fxml;
-  exports org.knightstour;
+  exports org.knightstour.application;
+  opens org.knightstour.application to javafx.fxml;
+  exports org.knightstour.controller;
+  opens org.knightstour.controller to javafx.fxml;
+  exports org.knightstour.datamodel;
+  opens org.knightstour.datamodel to javafx.fxml;
+  exports org.knightstour.model;
+  opens org.knightstour.model to javafx.fxml;
+  exports org.knightstour.view;
+  opens org.knightstour.view to javafx.fxml;
 }

@@ -1,4 +1,4 @@
-package org.knightstour;
+package org.knightstour.view;
 
 import javafx.animation.TranslateTransition;
 import javafx.beans.property.BooleanProperty;
@@ -13,10 +13,11 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Line;
 import javafx.util.Duration;
+import org.knightstour.model.Position;
 
 import java.util.Objects;
 
-import static org.knightstour.KnightsTourModel.BOARD_DIMENSION;
+import static org.knightstour.model.KnightsTourModel.BOARD_DIMENSION;
 
 public class ChessboardView
 {

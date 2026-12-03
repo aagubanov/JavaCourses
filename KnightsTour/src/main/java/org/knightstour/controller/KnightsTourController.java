@@ -1,4 +1,4 @@
-package org.knightstour;
+package org.knightstour.controller;
 
 import javafx.animation.Animation;
 import javafx.animation.PauseTransition;
@@ -11,6 +11,9 @@ import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.util.Duration;
+import org.knightstour.model.KnightsTourModel;
+import org.knightstour.model.Position;
+import org.knightstour.view.ChessboardView;
 
 import java.util.List;
 
