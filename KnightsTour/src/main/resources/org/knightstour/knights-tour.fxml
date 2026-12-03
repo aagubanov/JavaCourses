@@ -1086,77 +1086,77 @@
                <RowConstraints minHeight="60.0" prefHeight="60.0" />
             </rowConstraints>
 
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="2" GridPane.rowIndex="0" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="3" GridPane.rowIndex="0" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="4" GridPane.rowIndex="0" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="5" GridPane.rowIndex="0" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="6" GridPane.rowIndex="0" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="7" GridPane.rowIndex="0" />
+            <Region visible="false" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <Region visible="false" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+            <Region visible="false" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+            <Region visible="false" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+            <Region visible="false" GridPane.columnIndex="4" GridPane.rowIndex="0" />
+            <Region visible="false" GridPane.columnIndex="5" GridPane.rowIndex="0" />
+            <Region visible="false" GridPane.columnIndex="6" GridPane.rowIndex="0" />
+            <Region visible="false" GridPane.columnIndex="7" GridPane.rowIndex="0" />
 
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="2" GridPane.rowIndex="1" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="3" GridPane.rowIndex="1" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="4" GridPane.rowIndex="1" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="5" GridPane.rowIndex="1" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="6" GridPane.rowIndex="1" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="7" GridPane.rowIndex="1" />
+            <Region visible="false" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <Region visible="false" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Region visible="false" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+            <Region visible="false" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+            <Region visible="false" GridPane.columnIndex="4" GridPane.rowIndex="1" />
+            <Region visible="false" GridPane.columnIndex="5" GridPane.rowIndex="1" />
+            <Region visible="false" GridPane.columnIndex="6" GridPane.rowIndex="1" />
+            <Region visible="false" GridPane.columnIndex="7" GridPane.rowIndex="1" />
 
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="0" GridPane.rowIndex="2" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="2" GridPane.rowIndex="2" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="3" GridPane.rowIndex="2" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="4" GridPane.rowIndex="2" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="5" GridPane.rowIndex="2" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="6" GridPane.rowIndex="2" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="7" GridPane.rowIndex="2" />
+            <Region visible="false" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+            <Region visible="false" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            <Region visible="false" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+            <Region visible="false" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+            <Region visible="false" GridPane.columnIndex="4" GridPane.rowIndex="2" />
+            <Region visible="false" GridPane.columnIndex="5" GridPane.rowIndex="2" />
+            <Region visible="false" GridPane.columnIndex="6" GridPane.rowIndex="2" />
+            <Region visible="false" GridPane.columnIndex="7" GridPane.rowIndex="2" />
 
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="0" GridPane.rowIndex="3" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="2" GridPane.rowIndex="3" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="3" GridPane.rowIndex="3" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="4" GridPane.rowIndex="3" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="5" GridPane.rowIndex="3" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="6" GridPane.rowIndex="3" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="7" GridPane.rowIndex="3" />
+            <Region visible="false" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+            <Region visible="false" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            <Region visible="false" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+            <Region visible="false" GridPane.columnIndex="3" GridPane.rowIndex="3" />
+            <Region visible="false" GridPane.columnIndex="4" GridPane.rowIndex="3" />
+            <Region visible="false" GridPane.columnIndex="5" GridPane.rowIndex="3" />
+            <Region visible="false" GridPane.columnIndex="6" GridPane.rowIndex="3" />
+            <Region visible="false" GridPane.columnIndex="7" GridPane.rowIndex="3" />
 
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="0" GridPane.rowIndex="4" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="1" GridPane.rowIndex="4" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="2" GridPane.rowIndex="4" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="3" GridPane.rowIndex="4" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="4" GridPane.rowIndex="4" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="5" GridPane.rowIndex="4" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="6" GridPane.rowIndex="4" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="7" GridPane.rowIndex="4" />
+            <Region visible="false" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+            <Region visible="false" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+            <Region visible="false" GridPane.columnIndex="2" GridPane.rowIndex="4" />
+            <Region visible="false" GridPane.columnIndex="3" GridPane.rowIndex="4" />
+            <Region visible="false" GridPane.columnIndex="4" GridPane.rowIndex="4" />
+            <Region visible="false" GridPane.columnIndex="5" GridPane.rowIndex="4" />
+            <Region visible="false" GridPane.columnIndex="6" GridPane.rowIndex="4" />
+            <Region visible="false" GridPane.columnIndex="7" GridPane.rowIndex="4" />
 
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="0" GridPane.rowIndex="5" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="1" GridPane.rowIndex="5" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="2" GridPane.rowIndex="5" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="3" GridPane.rowIndex="5" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="4" GridPane.rowIndex="5" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="5" GridPane.rowIndex="5" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="6" GridPane.rowIndex="5" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="7" GridPane.rowIndex="5" />
+            <Region visible="false" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+            <Region visible="false" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+            <Region visible="false" GridPane.columnIndex="2" GridPane.rowIndex="5" />
+            <Region visible="false" GridPane.columnIndex="3" GridPane.rowIndex="5" />
+            <Region visible="false" GridPane.columnIndex="4" GridPane.rowIndex="5" />
+            <Region visible="false" GridPane.columnIndex="5" GridPane.rowIndex="5" />
+            <Region visible="false" GridPane.columnIndex="6" GridPane.rowIndex="5" />
+            <Region visible="false" GridPane.columnIndex="7" GridPane.rowIndex="5" />
 
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="0" GridPane.rowIndex="6" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="1" GridPane.rowIndex="6" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="2" GridPane.rowIndex="6" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="3" GridPane.rowIndex="6" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="4" GridPane.rowIndex="6" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="5" GridPane.rowIndex="6" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="6" GridPane.rowIndex="6" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="7" GridPane.rowIndex="6" />
+            <Region visible="false" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+            <Region visible="false" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+            <Region visible="false" GridPane.columnIndex="2" GridPane.rowIndex="6" />
+            <Region visible="false" GridPane.columnIndex="3" GridPane.rowIndex="6" />
+            <Region visible="false" GridPane.columnIndex="4" GridPane.rowIndex="6" />
+            <Region visible="false" GridPane.columnIndex="5" GridPane.rowIndex="6" />
+            <Region visible="false" GridPane.columnIndex="6" GridPane.rowIndex="6" />
+            <Region visible="false" GridPane.columnIndex="7" GridPane.rowIndex="6" />
 
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="0" GridPane.rowIndex="7" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="1" GridPane.rowIndex="7" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="2" GridPane.rowIndex="7" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="3" GridPane.rowIndex="7" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="4" GridPane.rowIndex="7" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="5" GridPane.rowIndex="7" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="6" GridPane.rowIndex="7" />
-            <Region style="-fx-background-color: rgba(220, 20, 20, 0.45);" visible="false" GridPane.columnIndex="7" GridPane.rowIndex="7" />
+            <Region visible="false" GridPane.columnIndex="0" GridPane.rowIndex="7" />
+            <Region visible="false" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+            <Region visible="false" GridPane.columnIndex="2" GridPane.rowIndex="7" />
+            <Region visible="false" GridPane.columnIndex="3" GridPane.rowIndex="7" />
+            <Region visible="false" GridPane.columnIndex="4" GridPane.rowIndex="7" />
+            <Region visible="false" GridPane.columnIndex="5" GridPane.rowIndex="7" />
+            <Region visible="false" GridPane.columnIndex="6" GridPane.rowIndex="7" />
+            <Region visible="false" GridPane.columnIndex="7" GridPane.rowIndex="7" />
          </GridPane>
          <Pane fx:id="overlay" mouseTransparent="true" prefHeight="200.0" prefWidth="200.0">
             <StackPane fx:id="knightField" maxHeight="60.0" maxWidth="60.0" minHeight="60.0" minWidth="60.0" prefHeight="60.0" prefWidth="60.0" visible="false">

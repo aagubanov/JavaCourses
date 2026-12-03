@@ -11,6 +11,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
+import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Line;
 import javafx.util.Duration;
@@ -124,6 +125,32 @@ public class KnightsTourController
 
     mask.visibleProperty().bind(chkHighlightFields.selectedProperty());
     clpMask.disableProperty().bind(chkHighlightFields.selectedProperty().not());
+
+    updateMaskColor(clpMask.getValue());
+    clpMask.valueProperty().addListener((obs, oldColor, newColor) -> updateMaskColor(newColor));
+
+    chkShowNumbers.selectedProperty().addListener((obs, oldVal, isSelected) -> updateLabelsVisibility(isSelected));
+  }
+
+  private void updateMaskColor(Color selectedColor)
+  {
+    int redChannel = (int)(selectedColor.getRed() * 255);
+    int greenChannel = (int)(selectedColor.getGreen() * 255);
+    int blueChannel = (int)(selectedColor.getBlue() * 255);
+
+    String hexColor = String.format("#%02X%02X%02X", redChannel, greenChannel, blueChannel);
+    mask.setStyle("-mask-color: " + hexColor + ";");
+  }
+
+  private void updateLabelsVisibility(boolean isVisible)
+  {
+    for (int row = 0; row < BOARD_DIMENSION; row++)
+    {
+      for (int column = 0; column < BOARD_DIMENSION; column++)
+      {
+        fieldLabels[row][column].setVisible(isVisible);
+      }
+    }
   }
 
   private void initializeArrays()
@@ -230,7 +257,9 @@ public class KnightsTourController
 
   private void setFieldLabel(int row, int column, String text)
   {
-    fieldLabels[row][column].setText(text);
+    Label label = fieldLabels[row][column];
+    label.setText(text);
+    label.setVisible(chkShowNumbers.isSelected());
   }
 
   private void drawLine(int fromRow, int fromColumn, int toRow, int toColumn)

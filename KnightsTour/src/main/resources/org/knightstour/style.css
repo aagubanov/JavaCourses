@@ -31,3 +31,13 @@
 {
   -fx-padding: 2 2 2 6;
 }
+
+#mask
+{
+  -fx-opacity: 0.45;
+}
+
+#mask *
+{
+  -fx-background-color: -mask-color;
+}
