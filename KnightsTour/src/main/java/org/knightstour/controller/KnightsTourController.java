@@ -20,6 +20,7 @@ import org.knightstour.view.ChessboardView;
 import org.knightstour.view.TourDialogView;
 
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
 public class KnightsTourController
@@ -40,7 +41,7 @@ public class KnightsTourController
   private Label lblStepTime;
 
   @FXML
-  private Slider sldStepTime;
+  private Slider sldMoveTime;
 
   @FXML
   private CheckBox chkHighlightFields;
@@ -81,24 +82,29 @@ public class KnightsTourController
   private ChessboardView chessboardView;
   private boolean isTourLoaded = false;
 
+  private boolean isInputMode = false;
+  private final List<Position> manualTour = new ArrayList<>();
+
   @FXML
   public void initialize()
   {
     chessboardView = new ChessboardView(chessboard, mask, knightField, tourOverlay);
     setupControls();
+
     bindAnimationButtons(animation);
+    bindFieldClickHandlers();
   }
 
   private void setupControls()
   {
-    sldStepTime.valueProperty().addListener((obs, oldVal, newVal) ->
+    sldMoveTime.valueProperty().addListener((obs, oldVal, newVal) ->
     {
       double stepDuration = newVal.doubleValue();
       lblStepTime.setText(String.format("Время на ход: %d мс", (int)stepDuration));
       animation.setRate(DEFAULT_MOVE_TIME / stepDuration);
     });
 
-    animation.setRate(DEFAULT_MOVE_TIME / sldStepTime.getValue());
+    animation.setRate(DEFAULT_MOVE_TIME / sldMoveTime.getValue());
 
     chessboardView.maskVisibleProperty().bind(chkHighlightFields.selectedProperty());
     clpMask.disableProperty().bind(chkHighlightFields.selectedProperty().not());
@@ -108,6 +114,113 @@ public class KnightsTourController
 
     chessboardView.numbersVisibleProperty().bind(chkShowNumbers.selectedProperty());
     chessboardView.tourVisibleProperty().bind(chkDrawLines.selectedProperty());
+  }
+
+  private void bindAnimationButtons(Animation animation)
+  {
+    animation.statusProperty().addListener((obs, oldStatus, newStatus) -> updateButtonStates(newStatus));
+    updateButtonStates(animation.getStatus());
+  }
+
+  private void updateButtonStates(Animation.Status status)
+  {
+    boolean isRunning = (status == Animation.Status.RUNNING);
+    boolean isPaused  = (status == Animation.Status.PAUSED);
+
+    btnStart.setDisable(!isTourLoaded || isRunning);
+    btnPause.setDisable(!isRunning);
+    btnStop.setDisable(!isRunning && !isPaused);
+
+    btnStart.getTooltip().setText(isPaused ? "Продолжить" : "Старт");
+  }
+
+  private void bindFieldClickHandlers()
+  {
+    for (javafx.scene.Node node : chessboard.getChildren())
+    {
+      if (node instanceof StackPane cell)
+      {
+        Integer row = GridPane.getRowIndex(cell);
+        Integer column = GridPane.getColumnIndex(cell);
+
+        if (row != null && column != null)
+        {
+          cell.setOnMouseClicked(event -> handleCellClick(new Position(row, column)));
+        }
+      }
+    }
+  }
+
+  private void handleCellClick(Position position)
+  {
+    if (!isInputMode)
+    {
+      return;
+    }
+
+    if (manualTour.isEmpty())
+    {
+      // First field
+      manualTour.add(position);
+
+      chessboardView.resetBoard(position);
+      chessboardView.highlightCell(position, true);
+      chessboardView.setFieldLabel(position, 1);
+      chessboardView.drawStartPoint(position);
+
+      return;
+    }
+
+    Position previous = manualTour.getLast();
+
+    if (position.equals(previous))
+    {
+      // Repeated click on the last entered field
+      manualTour.removeLast();
+      redrawManualTour();
+      return;
+    }
+
+    if (manualTour.contains(position) || !KnightsTourModel.isMoveValid(previous, position))
+    {
+      // Invalid move
+      return;
+    }
+
+    manualTour.add(position);
+
+    chessboardView.initializeKnightPosition(position);
+    chessboardView.highlightCell(position, true);
+    chessboardView.setFieldLabel(position, manualTour.size());
+    chessboardView.drawMove(previous, position);
+  }
+
+  private void redrawManualTour()
+  {
+    if (manualTour.isEmpty())
+    {
+      chessboardView.resetBoard(new Position(0, 0));
+      knightField.setVisible(false);
+      return;
+    }
+
+    Position start = manualTour.getFirst();
+    chessboardView.resetBoard(start);
+    chessboardView.highlightCell(start, true);
+    chessboardView.setFieldLabel(start, 1);
+    chessboardView.drawStartPoint(start);
+
+    for (int i = 1; i < manualTour.size(); i++)
+    {
+      Position previous = manualTour.get(i - 1);
+      Position next = manualTour.get(i);
+
+      chessboardView.highlightCell(next, true);
+      chessboardView.setFieldLabel(next, i + 1);
+      chessboardView.drawMove(previous, next);
+    }
+
+    chessboardView.initializeKnightPosition(manualTour.getLast());
   }
 
   private void playTour(List<Position> tour)
@@ -181,24 +294,6 @@ public class KnightsTourController
     updateButtonStates(Animation.Status.STOPPED);
   }
 
-  private void bindAnimationButtons(Animation animation)
-  {
-    animation.statusProperty().addListener((obs, oldStatus, newStatus) -> updateButtonStates(newStatus));
-    updateButtonStates(animation.getStatus());
-  }
-
-  private void updateButtonStates(Animation.Status status)
-  {
-    boolean isRunning = (status == Animation.Status.RUNNING);
-    boolean isPaused  = (status == Animation.Status.PAUSED);
-
-    btnStart.setDisable(!isTourLoaded || isRunning);
-    btnPause.setDisable(!isRunning);
-    btnStop.setDisable(!isRunning && !isPaused);
-
-    btnStart.getTooltip().setText(isPaused ? "Продолжить" : "Старт");
-  }
-
   @FXML
   private void onLoadClick()
   {
@@ -239,7 +334,52 @@ public class KnightsTourController
   @FXML
   private void onInputClick()
   {
+    if (!isInputMode)
+    {
+      initializeInputMode();
+    }
+    else
+    {
+      finalizeInput();
+    }
+  }
 
+  private void initializeInputMode()
+  {
+    animation.stop();
+    isInputMode = true;
+    manualTour.clear();
+
+    chessboardView.resetBoard(new Position(0, 0));
+    knightField.setVisible(false);
+
+    btnInput.setText("Готово");
+    btnStart.setDisable(true);
+    btnPause.setDisable(true);
+    btnStop.setDisable(true);
+    btnLoad.setDisable(true);
+    btnSave.setDisable(true);
+  }
+
+  private void finalizeInput()
+  {
+    isInputMode = false;
+    btnInput.setText("Ввести");
+    btnLoad.setDisable(false);
+
+    if (!manualTour.isEmpty())
+    {
+      KnightsTourModel.setTour(List.copyOf(manualTour));
+      chessboardView.resetBoard(manualTour.getFirst());
+      isTourLoaded = true;
+      btnSave.setDisable(false);
+    }
+    else
+    {
+      btnSave.setDisable(!isTourLoaded);
+    }
+
+    updateButtonStates(animation.getStatus());
   }
 
   @FXML

@@ -20,4 +20,11 @@ public class KnightsTourModel
   {
     return tour.getFirst();
   }
+
+  public static boolean isMoveValid(Position from, Position to)
+  {
+    int rowShift = Math.abs(from.row() - to.row());
+    int columnShift = Math.abs(from.column() - to.column());
+    return (rowShift == 2 && columnShift == 1) || (rowShift == 1 && columnShift == 2);
+  }
 }

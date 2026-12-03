@@ -59,7 +59,7 @@
          <HBox alignment="CENTER" styleClass="settings-bar">
             <VBox spacing="6.0" alignment="CENTER_LEFT">
                <Label fx:id="lblStepTime" text="Время на ход: 500 мс" />
-               <Slider fx:id="sldStepTime" min="100" max="2000" value="500" prefWidth="210.0"
+               <Slider fx:id="sldMoveTime" min="100" max="2000" value="500" prefWidth="210.0"
                        showTickMarks="true" showTickLabels="true" majorTickUnit="500" minorTickCount="4" />
             </VBox>
 
