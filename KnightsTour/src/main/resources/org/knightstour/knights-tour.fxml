@@ -71,11 +71,7 @@
             <VBox spacing="6.0" alignment="CENTER_LEFT">
                <HBox spacing="10.0" alignment="CENTER_LEFT">
                   <CheckBox fx:id="chkHighlightFields" text="Подкрашивать поля" selected="true" />
-                  <ColorPicker fx:id="clpMask">
-                     <value>
-                        <Color red="0.8627" green="0.0784" blue="0.0784" opacity="0.45" />
-                     </value>
-                  </ColorPicker>
+                  <ColorPicker fx:id="clpMask" />
                </HBox>
                <CheckBox fx:id="chkShowNumbers" text="Показывать номер клетки" selected="true" />
                <CheckBox fx:id="chkDrawLines" text="Рисовать линии" selected="true" />

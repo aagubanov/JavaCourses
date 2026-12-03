@@ -25,6 +25,7 @@ public class KnightsTourController
   private static final double DEFAULT_CELL_SIZE = 60;
   private static final double DEFAULT_MOVE_TIME = 500.0;
 
+  private static final Color DEFAULT_MASK_COLOR = Color.rgb(220, 20, 20);
   private static final String START_DOT_STYLE = "route-start-dot";
   private static final String DOT_STYLE  = "route-dot";
   private static final String LINE_STYLE = "route-line";
@@ -126,7 +127,8 @@ public class KnightsTourController
     mask.visibleProperty().bind(chkHighlightFields.selectedProperty());
     clpMask.disableProperty().bind(chkHighlightFields.selectedProperty().not());
 
-    updateMaskColor(clpMask.getValue());
+    clpMask.setValue(DEFAULT_MASK_COLOR);
+    updateMaskColor(DEFAULT_MASK_COLOR);
     clpMask.valueProperty().addListener((obs, oldColor, newColor) -> updateMaskColor(newColor));
 
     chkShowNumbers.selectedProperty().addListener((obs, oldVal, isSelected) -> updateLabelsVisibility(isSelected));
