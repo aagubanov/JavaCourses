@@ -23,13 +23,13 @@ public class ChessboardView
 {
   private static final double DEFAULT_CELL_SIZE = 60;
 
-  private static final String START_DOT_STYLE = "route-start-dot";
-  private static final String DOT_STYLE = "route-dot";
-  private static final String LINE_STYLE = "route-line";
+  private static final String START_DOT_STYLE = "tour-start-dot";
+  private static final String DOT_STYLE = "tour-dot";
+  private static final String LINE_STYLE = "tour-line";
 
   private final GridPane chessboard;
   private final GridPane mask;
-  private final Pane routeOverlay;
+  private final Pane tourOverlay;
   private final StackPane knightField;
 
   private final Region[][] fieldMasks = new Region[BOARD_DIMENSION][BOARD_DIMENSION];
@@ -38,11 +38,11 @@ public class ChessboardView
   private final double cellSize;
   private final BooleanProperty numbersVisible = new SimpleBooleanProperty();
 
-  public ChessboardView(GridPane chessboard, GridPane mask, StackPane knightField, Pane routeOverlay)
+  public ChessboardView(GridPane chessboard, GridPane mask, StackPane knightField, Pane tourOverlay)
   {
     this.chessboard = chessboard;
     this.mask = mask;
-    this.routeOverlay = routeOverlay;
+    this.tourOverlay = tourOverlay;
     this.knightField = knightField;
 
     cellSize = readCellSize();
@@ -120,7 +120,7 @@ public class ChessboardView
       }
     }
 
-    routeOverlay.getChildren().clear();
+    tourOverlay.getChildren().clear();
     initializeKnightPosition(start);
   }
 
@@ -183,7 +183,7 @@ public class ChessboardView
 
     Line line = new Line(startX, startY, endX, endY);
     line.getStyleClass().add(LINE_STYLE);
-    routeOverlay.getChildren().addFirst(line);
+    tourOverlay.getChildren().addFirst(line);
   }
 
   private void drawDot(int row, int column, String styleClass)
@@ -194,7 +194,7 @@ public class ChessboardView
 
     Circle dot = new Circle(centerX, centerY, 1.0);
     dot.getStyleClass().add(styleClass);
-    routeOverlay.getChildren().addFirst(dot);
+    tourOverlay.getChildren().addFirst(dot);
   }
 
   public BooleanProperty maskVisibleProperty()
@@ -202,9 +202,9 @@ public class ChessboardView
     return mask.visibleProperty();
   }
 
-  public BooleanProperty routeVisibleProperty()
+  public BooleanProperty tourVisibleProperty()
   {
-    return routeOverlay.visibleProperty();
+    return tourOverlay.visibleProperty();
   }
 
   public BooleanProperty numbersVisibleProperty()

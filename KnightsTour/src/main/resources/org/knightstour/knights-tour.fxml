@@ -269,7 +269,7 @@
             <Region visible="false" GridPane.columnIndex="6" GridPane.rowIndex="7" />
             <Region visible="false" GridPane.columnIndex="7" GridPane.rowIndex="7" />
          </GridPane>
-         <Pane fx:id="routeOverlay" mouseTransparent="true" />
+         <Pane fx:id="tourOverlay" mouseTransparent="true" />
          <Pane fx:id="knightOverlay" mouseTransparent="true">
             <StackPane fx:id="knightField" maxHeight="60.0" maxWidth="60.0" minHeight="60.0" minWidth="60.0" prefHeight="60.0" prefWidth="60.0" visible="false">
                <ImageView fitHeight="46.0" fitWidth="46.0" pickOnBounds="true" preserveRatio="true">

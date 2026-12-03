@@ -63,7 +63,7 @@
   -fx-padding: 2 0 0 4;
 }
 
-.route-start-dot
+.tour-start-dot
 {
   -fx-fill: #FFD700;
   -fx-stroke: #3E2723;
@@ -72,14 +72,14 @@
   -fx-scale-y: 5.0;
 }
 
-.route-dot
+.tour-dot
 {
   -fx-fill: rgba(92, 61, 40, 0.85);
   -fx-scale-x: 3.0;
   -fx-scale-y: 3.0;
 }
 
-.route-line
+.tour-line
 {
   -fx-stroke: rgba(92, 61, 40, 0.75);
   -fx-stroke-width: 2.0;

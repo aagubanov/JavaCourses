@@ -56,7 +56,7 @@ public class KnightsTourController
   private GridPane mask;
 
   @FXML
-  private Pane routeOverlay;
+  private Pane tourOverlay;
 
   @FXML
   private StackPane knightField;
@@ -76,7 +76,7 @@ public class KnightsTourController
   @FXML
   public void initialize()
   {
-    chessboardView = new ChessboardView(chessboard, mask, knightField, routeOverlay);
+    chessboardView = new ChessboardView(chessboard, mask, knightField, tourOverlay);
     setupControls();
     bindAnimationButtons(animation);
   }
@@ -99,10 +99,10 @@ public class KnightsTourController
     clpMask.setValue(DEFAULT_MASK_COLOR);
 
     chessboardView.numbersVisibleProperty().bind(chkShowNumbers.selectedProperty());
-    chessboardView.routeVisibleProperty().bind(chkDrawLines.selectedProperty());
+    chessboardView.tourVisibleProperty().bind(chkDrawLines.selectedProperty());
   }
 
-  private void playRoute(List<Position> tour)
+  private void playTour(List<Position> tour)
   {
     Position start = tour.getFirst();
 
@@ -152,7 +152,7 @@ public class KnightsTourController
     }
     else
     {
-      playRoute(KnightsTourModel.getTour());
+      playTour(KnightsTourModel.getTour());
     }
   }
 
