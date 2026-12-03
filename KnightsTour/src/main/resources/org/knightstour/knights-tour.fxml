@@ -59,11 +59,7 @@
             </Button>
          </ToolBar>
 
-         <HBox spacing="24.0" alignment="CENTER" style="-fx-background-color: #f4f4f4;">
-            <padding>
-               <Insets top="10.0" right="20.0" bottom="10.0" left="20.0" />
-            </padding>
-
+         <HBox alignment="CENTER" styleClass="settings-bar">
             <VBox spacing="6.0" alignment="CENTER_LEFT">
                <Label fx:id="lblStepTime" text="Время на ход: 500 мс" />
                <Slider fx:id="sldStepTime" min="100" max="2000" value="500" prefWidth="210.0"
@@ -88,7 +84,7 @@
       </VBox>
    </top>
    <center>
-      <StackPane maxHeight="-Infinity" maxWidth="-Infinity" style="-fx-border-color: #7A5230; -fx-border-width: 2;" BorderPane.alignment="CENTER">
+      <StackPane maxHeight="-Infinity" maxWidth="-Infinity" styleClass="board-container" BorderPane.alignment="CENTER">
          <BorderPane.margin>
             <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
          </BorderPane.margin>
