@@ -41,3 +41,21 @@
 {
   -fx-background-color: -mask-color;
 }
+
+.light-cell
+{
+  -fx-background-color: #F2E6D5;
+}
+
+.dark-cell
+{
+  -fx-background-color: #B58863;
+}
+
+#chessboard .label
+{
+  -fx-text-fill: #3e2723;
+  -fx-font-weight: bold;
+  -fx-font-size: 11px;
+  -fx-padding: 2 0 0 4;
+}
