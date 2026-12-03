@@ -10,11 +10,15 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
+import javafx.stage.Window;
 import javafx.util.Duration;
+import org.knightstour.datamodel.TourDataModel;
 import org.knightstour.model.KnightsTourModel;
 import org.knightstour.model.Position;
 import org.knightstour.view.ChessboardView;
+import org.knightstour.view.TourDialogView;
 
+import java.sql.SQLException;
 import java.util.List;
 
 public class KnightsTourController
@@ -70,8 +74,10 @@ public class KnightsTourController
   @FXML
   public Button btnSave;
 
-  private ChessboardView chessboardView;
+  private final TourDataModel tourDataModel = new TourDataModel();
   private final SequentialTransition animation = new SequentialTransition();
+
+  private ChessboardView chessboardView;
 
   @FXML
   public void initialize()
@@ -206,6 +212,34 @@ public class KnightsTourController
   @FXML
   private void onSaveClick()
   {
+    Window owner = btnSave.getScene().getWindow();
+    List<Position> currentTour = KnightsTourModel.getTour();
 
+    TourDialogView.showSaveDialog(owner, currentTour, name -> nameExists(owner, name))
+      .ifPresent(tour ->
+      {
+        try
+        {
+          tourDataModel.save(tour);
+          TourDialogView.showAlert(owner, Alert.AlertType.INFORMATION, "Успешно", "Маршрут \"" + tour.name() + "\" сохранён.");
+        }
+        catch (SQLException e)
+        {
+          TourDialogView.showAlert(owner, Alert.AlertType.ERROR, "Ошибка базы данных", "Не удалось сохранить маршрут: " + e.getMessage());
+        }
+      });
+  }
+
+  private boolean nameExists(Window owner, String name)
+  {
+    try
+    {
+      return tourDataModel.existsByName(name);
+    }
+    catch (SQLException e)
+    {
+      TourDialogView.showAlert(owner, Alert.AlertType.ERROR, "Ошибка проверки","Не удалось проверить имя в БД: " + e.getMessage());
+      return true;
+    }
   }
 }

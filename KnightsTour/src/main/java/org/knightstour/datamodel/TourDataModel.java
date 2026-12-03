@@ -12,10 +12,10 @@ public class TourDataModel
 {
   private static final String CONNECTION_STRING  = "jdbc:sqlite:data/KnightTours.db";
 
-  private static final String SELECT_ALL = "SELECT name, is_closed, is_symmetric FROM tours ORDER BY name ASC";
+  private static final String SELECT_ALL = "SELECT name, isClosed, isSymmetric FROM tours ORDER BY name ASC";
   private static final String SELECT_SINGLE = "SELECT 1 FROM tours WHERE name = ? LIMIT 1";
-  private static final String SELECT_BY_NAME = "SELECT name, is_closed, is_symmetric, path FROM tours WHERE name = ?";
-  private static final String INSERT = "INSERT INTO tours (name, is_closed, is_symmetric, path) VALUES (?, ?, ?, ?)";
+  private static final String SELECT_BY_NAME = "SELECT name, isClosed, isSymmetric, path FROM tours WHERE name = ?";
+  private static final String INSERT = "INSERT INTO tours (name, isClosed, isSymmetric, path) VALUES (?, ?, ?, ?)";
 
   private static final String DELIMITER = ",";
 

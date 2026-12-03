@@ -126,3 +126,28 @@
   -fx-opacity: 0.5;
   -fx-cursor: default;
 }
+
+.save-dialog
+{
+  -fx-background-color: #f4f4f4;
+}
+
+.save-dialog .header-panel
+{
+  -fx-background-color: #F2E6D5;
+  -fx-border-color: #B58863;
+  -fx-border-width: 0 0 1 0;
+}
+
+.save-dialog .header-panel .label
+{
+  -fx-text-fill: #3e2723;
+  -fx-font-weight: bold;
+}
+
+.error-label
+{
+  -fx-text-fill: #c62828;
+  -fx-font-size: 12px;
+  -fx-font-weight: bold;
+}
