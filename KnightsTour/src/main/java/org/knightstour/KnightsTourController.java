@@ -130,6 +130,7 @@ public class KnightsTourController
     clpMask.valueProperty().addListener((obs, oldColor, newColor) -> updateMaskColor(newColor));
 
     chkShowNumbers.selectedProperty().addListener((obs, oldVal, isSelected) -> updateLabelsVisibility(isSelected));
+    chkDrawLines.selectedProperty().addListener((obs, oldVal, isSelected) -> updateRouteVisibility(isSelected));
   }
 
   private void updateMaskColor(Color selectedColor)
@@ -149,6 +150,17 @@ public class KnightsTourController
       for (int column = 0; column < BOARD_DIMENSION; column++)
       {
         fieldLabels[row][column].setVisible(isVisible);
+      }
+    }
+  }
+
+  private void updateRouteVisibility(boolean isVisible)
+  {
+    for (Node node : overlay.getChildren())
+    {
+      if (node != knightField)
+      {
+        node.setVisible(isVisible);
       }
     }
   }
@@ -273,6 +285,7 @@ public class KnightsTourController
 
     Line line = new Line(startX, startY, endX, endY);
     line.getStyleClass().add(LINE_STYLE);
+    line.setVisible(chkDrawLines.isSelected());
 
     overlay.getChildren().addFirst(line);
   }
@@ -285,6 +298,7 @@ public class KnightsTourController
 
     Circle dot = new Circle(centerX, centerY, 1.0);
     dot.getStyleClass().add(styleClass);
+    dot.setVisible(chkDrawLines.isSelected());
 
     overlay.getChildren().addFirst(dot);
   }
