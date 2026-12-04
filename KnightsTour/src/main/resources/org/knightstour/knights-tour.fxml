@@ -27,19 +27,19 @@
 <BorderPane stylesheets="@style.css"
             maxHeight="-Infinity"
             maxWidth="-Infinity"
-            xmlns="http://javafx.com/javafx/27.0.1.1"
+            xmlns="http://javafx.com/javafx/21.0.6"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="org.knightstour.controller.KnightsTourController">
    <top>
       <VBox>
          <ToolBar>
-            <Button fx:id="btnStart" styleClass=".toolbar-icon" onAction="#onStartClick" disable="true">
+            <Button fx:id="btnStart" styleClass="toolbar-icon" onAction="#onStartClick" disable="true">
                <graphic>
                   <Polygon points="0.0,0.0, 14.0,7.0, 0.0,14.0" />
                </graphic>
                <tooltip><Tooltip text="Старт"/></tooltip>
             </Button>
-            <Button fx:id="btnPause" styleClass=".toolbar-icon" onAction="#onPauseClick" disable="true">
+            <Button fx:id="btnPause" styleClass="toolbar-icon" onAction="#onPauseClick" disable="true">
                <graphic>
                   <HBox spacing="4.0" alignment="CENTER">
                      <Rectangle width="4.0" height="14.0" />
@@ -48,7 +48,7 @@
                </graphic>
                <tooltip><Tooltip text="Пауза"/></tooltip>
             </Button>
-            <Button fx:id="btnStop" styleClass=".toolbar-icon" onAction="#onStopClick" disable="true">
+            <Button fx:id="btnStop" styleClass="toolbar-icon" onAction="#onStopClick" disable="true">
                <graphic>
                   <Rectangle width="14.0" height="14.0" />
                </graphic>

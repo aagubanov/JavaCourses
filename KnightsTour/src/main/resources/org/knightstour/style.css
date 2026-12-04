@@ -6,7 +6,7 @@
   -fx-pref-height: 40px;
 }
 
-.toolbar-icon
+.toolbar-icon *
 {
   -fx-fill: #333333;
 }
