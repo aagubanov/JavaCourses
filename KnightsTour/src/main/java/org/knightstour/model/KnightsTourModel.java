@@ -65,6 +65,11 @@ public class KnightsTourModel
     return tour.isEmpty();
   }
 
+  public boolean isComplete()
+  {
+    return tour.size() == FIELD_COUNT;
+  }
+
   public int size()
   {
     return tour.size();
@@ -74,7 +79,7 @@ public class KnightsTourModel
   {
     return tour.getLast();
   }
-  
+
   public List<Position> getAvailableMoves()
   {
     return tour.isEmpty() ? List.of() : getAvailableMoves(tour, tour.getLast());

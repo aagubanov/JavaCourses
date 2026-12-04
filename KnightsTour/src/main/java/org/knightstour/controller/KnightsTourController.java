@@ -83,7 +83,9 @@ public class KnightsTourController
 
   private final SequentialTransition animation = new SequentialTransition();
   private ChessboardView chessboardView;
+
   private boolean isInputMode = false;
+  private boolean isTourLoaded = false;
 
   @FXML
   public void initialize()
@@ -326,6 +328,7 @@ public class KnightsTourController
     TourDialogView.showLoadDialog(owner, tours).ifPresent(tourRecord ->
     {
       knightsTourModel.setTour(tourRecord.path());
+      isTourLoaded = true;
       resetBoardAndState();
     });
   }
@@ -373,11 +376,11 @@ public class KnightsTourController
     animation.stop();
     isInputMode = true;
 
-    if (knightsTourModel.isEmpty())
+    if (isTourLoaded || knightsTourModel.isEmpty() || knightsTourModel.isComplete())
     {
-      chessboardView.resetBoard(new Position(0, 0));
-      knightField.setVisible(false);
-      chessboardView.clearValidMoves();
+      knightsTourModel.clear();
+      isTourLoaded = false;
+      resetBoardAndState();
     }
     else
     {
@@ -412,6 +415,7 @@ public class KnightsTourController
   private void onClearClick()
   {
     knightsTourModel.clear();
+    isTourLoaded = false;
     resetBoardAndState();
   }
 
