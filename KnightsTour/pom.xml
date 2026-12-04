@@ -4,7 +4,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>org.example</groupId>
+    <groupId>org.knightstour</groupId>
     <artifactId>KnightsTour</artifactId>
     <version>1.0-SNAPSHOT</version>
     <name>KnightsTour</name>
@@ -44,12 +44,6 @@
             <artifactId>sqlite-jdbc</artifactId>
             <version>3.49.1.0</version>
         </dependency>
-        <dependency>
-            <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter-api</artifactId>
-            <version>6.1.3</version>
-            <scope>compile</scope>
-        </dependency>
     </dependencies>
 
     <build>
@@ -72,7 +66,7 @@
                         <!-- Default configuration for running with: mvn clean javafx:run -->
                         <id>default-cli</id>
                         <configuration>
-                            <mainClass>org.example.knightstour/org.knightstour.application.KnightsTourApplication</mainClass>
+                            <mainClass>org.knightstour/org.knightstour.application.KnightsTourApplication</mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>
                             <jlinkImageName>app</jlinkImageName>
