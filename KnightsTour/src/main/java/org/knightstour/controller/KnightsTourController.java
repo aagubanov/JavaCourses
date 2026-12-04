@@ -80,8 +80,9 @@ public class KnightsTourController
   private Button btnClear;
 
   private final TourDataModel tourDataModel = new TourDataModel();
-  private final SequentialTransition animation = new SequentialTransition();
+  private final KnightsTourModel knightsTourModel = new KnightsTourModel();
 
+  private final SequentialTransition animation = new SequentialTransition();
   private ChessboardView chessboardView;
   private boolean isTourLoaded = false;
 
@@ -292,7 +293,7 @@ public class KnightsTourController
     }
     else
     {
-      playTour(KnightsTourModel.getTour());
+      playTour(knightsTourModel.getTour());
     }
   }
 
@@ -309,7 +310,7 @@ public class KnightsTourController
   private void onStopClick()
   {
     animation.stop();
-    chessboardView.resetBoard(KnightsTourModel.getFirstPosition());
+    chessboardView.resetBoard(knightsTourModel.getFirstPosition());
     updateButtonStates(Animation.Status.STOPPED);
   }
 
@@ -329,28 +330,20 @@ public class KnightsTourController
       return;
     }
 
-    TourDialogView.showLoadDialog(owner, tours).ifPresent(selectedName ->
+    TourDialogView.showLoadDialog(owner, tours).ifPresent(tourRecord ->
     {
-      try {
-        TourRecord tourRecord = tourDataModel.selectByName(selectedName);
+      animation.stop();
+      manualTour.clear();
+      knightsTourModel.setTour(tourRecord.path());
 
-        animation.stop();
-        manualTour.clear();
-        KnightsTourModel.setTour(tourRecord.path());
+      chessboardView.resetBoard(tourRecord.path().getFirst());
+      chessboardView.clearValidMoves();
 
-        chessboardView.resetBoard(tourRecord.path().getFirst());
-        chessboardView.clearValidMoves();
+      isTourLoaded = true;
+      updateButtonStates(animation.getStatus());
 
-        isTourLoaded = true;
-        updateButtonStates(animation.getStatus());
-
-        btnClear.setDisable(false);
-        btnSave.setDisable(false);
-      }
-      catch (SQLException e)
-      {
-        TourDialogView.showAlert(owner, Alert.AlertType.ERROR, "Ошибка загрузки", "Не удалось загрузить маршрут: " + e.getMessage());
-      }
+      btnClear.setDisable(false);
+      btnSave.setDisable(false);
     });
   }
 
@@ -402,7 +395,7 @@ public class KnightsTourController
 
     if (!manualTour.isEmpty())
     {
-      KnightsTourModel.setTour(List.copyOf(manualTour));
+      knightsTourModel.setTour(List.copyOf(manualTour));
 
       isTourLoaded = true;
       btnClear.setDisable(false);
@@ -424,7 +417,7 @@ public class KnightsTourController
     animation.stop();
 
     manualTour.clear();
-    KnightsTourModel.setTour(List.of());
+    knightsTourModel.setTour(List.of());
 
     chessboardView.resetBoard(new Position(0, 0));
     knightField.setVisible(false);
@@ -444,33 +437,21 @@ public class KnightsTourController
   private void onSaveClick()
   {
     Window owner = btnSave.getScene().getWindow();
-    List<Position> currentTour = KnightsTourModel.getTour();
+    List<Position> currentTour = knightsTourModel.getTour();
 
-    TourDialogView.showSaveDialog(owner, currentTour, name -> nameExists(owner, name))
-      .ifPresent(tour ->
+    TourDialogView.showSaveDialog(owner, currentTour, tour ->
+    {
+      try
       {
-        try
-        {
-          tourDataModel.save(tour);
-          TourDialogView.showAlert(owner, Alert.AlertType.INFORMATION, "Успешно", "Маршрут \"" + tour.name() + "\" сохранён.");
-        }
-        catch (SQLException e)
-        {
-          TourDialogView.showAlert(owner, Alert.AlertType.ERROR, "Ошибка базы данных", "Не удалось сохранить маршрут: " + e.getMessage());
-        }
-      });
-  }
-
-  private boolean nameExists(Window owner, String name)
-  {
-    try
-    {
-      return tourDataModel.existsByName(name);
-    }
-    catch (SQLException e)
-    {
-      TourDialogView.showAlert(owner, Alert.AlertType.ERROR, "Ошибка проверки","Не удалось проверить имя в БД: " + e.getMessage());
-      return true;
-    }
+        tourDataModel.save(tour);
+        TourDialogView.showAlert(owner, Alert.AlertType.INFORMATION, "Успешно", "Маршрут \"" + tour.name() + "\" сохранён.");
+        return true;
+      }
+      catch (SQLException e)
+      {
+        TourDialogView.showAlert(owner, Alert.AlertType.ERROR, "Ошибка базы данных", "Не удалось сохранить маршрут: " + e.getMessage());
+        return false;
+      }
+    });
   }
 }

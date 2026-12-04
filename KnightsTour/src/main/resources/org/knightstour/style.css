@@ -145,13 +145,6 @@
   -fx-font-weight: bold;
 }
 
-.error-label
-{
-  -fx-text-fill: #c62828;
-  -fx-font-size: 12px;
-  -fx-font-weight: bold;
-}
-
 .valid-move-hint
 {
   -fx-background-color: rgba(46, 125, 50, 0.45);

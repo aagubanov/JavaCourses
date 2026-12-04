@@ -20,8 +20,6 @@ public class TourDataModel
   private static final String PATH_FIELD = "path";
 
   private static final String SELECT_ALL = String.format("SELECT %s, %s, %s, %s FROM %s ORDER BY %s ASC", NAME_FIELD, IS_CLOSED_FIELD, IS_SYMMETRIC_FIELD, PATH_FIELD, TABLE_NAME, NAME_FIELD);
-  private static final String SELECT_SINGLE = String.format("SELECT 1 FROM %s WHERE %s = ? LIMIT 1", TABLE_NAME, NAME_FIELD);
-  private static final String SELECT_BY_NAME = String.format("SELECT %s, %s, %s, %s FROM %s WHERE %s = ?", NAME_FIELD, IS_CLOSED_FIELD, IS_SYMMETRIC_FIELD, PATH_FIELD, TABLE_NAME, NAME_FIELD);
   private static final String INSERT = String.format("INSERT INTO %s (%s, %s, %s, %s) VALUES (?, ?, ?, ?)", TABLE_NAME, NAME_FIELD, IS_CLOSED_FIELD, IS_SYMMETRIC_FIELD, PATH_FIELD);
 
   private static final String DELIMITER = ",";
@@ -49,49 +47,12 @@ public class TourDataModel
     return result;
   }
 
-  public boolean existsByName(String name) throws SQLException
-  {
-    try (Connection conn = DriverManager.getConnection(CONNECTION_STRING);
-         PreparedStatement command = conn.prepareStatement(SELECT_SINGLE))
-    {
-      command.setString(1, name.trim());
-
-      try (ResultSet resultSet = command.executeQuery())
-      {
-        return resultSet.next();
-      }
-    }
-  }
-
-  public TourRecord selectByName(String name) throws SQLException
-  {
-    try (Connection conn = DriverManager.getConnection(CONNECTION_STRING);
-         PreparedStatement command = conn.prepareStatement(SELECT_BY_NAME))
-    {
-      command.setString(1, name.trim());
-
-      try (ResultSet resultSet = command.executeQuery())
-      {
-        if (resultSet.next())
-        {
-          boolean isClosed = resultSet.getBoolean(IS_CLOSED_FIELD);
-          boolean isSymmetric = resultSet.getBoolean(IS_SYMMETRIC_FIELD);
-          List<Position> path = deserializePath(resultSet.getString(PATH_FIELD));
-
-          return new TourRecord(name, isClosed, isSymmetric, path);
-        }
-      }
-    }
-
-    throw new SQLException();
-  }
-
   public void save(TourRecord tour) throws SQLException
   {
     try (Connection conn = DriverManager.getConnection(CONNECTION_STRING);
          PreparedStatement command = conn.prepareStatement(INSERT))
     {
-      command.setString(1, tour.name().trim());
+      command.setString(1, tour.name());
       command.setBoolean(2, tour.isClosed());
       command.setBoolean(3, tour.isSymmetric());
       command.setString(4, serializePath(tour.path()));

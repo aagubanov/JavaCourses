@@ -16,14 +16,13 @@ import java.util.function.Predicate;
 
 public class TourDialogView
 {
-  private static final String ERROR_STYLE = "error-label";
   private static final String SAVE_DIALOG_STYLE = "save-dialog";
   private static final String ACTION_BUTTON_STYLE ="action-button";
 
-  public static Optional<TourRecord> showSaveDialog(Window owner, List<Position> currentTour, Predicate<String> isNameTaken)
+  public static void showSaveDialog(Window owner, List<Position> currentTour, Predicate<TourRecord> onSave)
   {
     ButtonType saveButtonType = new ButtonType("Сохранить", ButtonBar.ButtonData.OK_DONE);
-    Dialog<TourRecord> dialog = createStyledDialog(owner, "Сохранение маршрута","Укажите название и свойства маршрута", saveButtonType);
+    Dialog<Void> dialog = createStyledDialog(owner, "Сохранение маршрута","Укажите название и свойства маршрута", saveButtonType);
 
     TextField txtName = new TextField();
     txtName.setPromptText("Например: Мой любимый обход");
@@ -42,11 +41,6 @@ public class TourDialogView
     chkSymmetric.setDisable(true);
     chkSymmetric.getStyleClass().add("readonly-checkbox");
 
-    Label lblError = new Label();
-    lblError.getStyleClass().add(ERROR_STYLE);
-    lblError.setVisible(false);
-    lblError.setManaged(false);
-
     GridPane grid = new GridPane();
     grid.setHgap(12);
     grid.setVgap(12);
@@ -54,7 +48,6 @@ public class TourDialogView
     grid.add(txtName, 1, 0);
     grid.add(chkClosed, 1, 1);
     grid.add(chkSymmetric, 1, 2);
-    grid.add(lblError, 0, 3, 2, 1);
 
     DialogPane dialogPane = dialog.getDialogPane();
     dialogPane.setContent(grid);
@@ -65,41 +58,25 @@ public class TourDialogView
     txtName.textProperty().addListener((obs, oldVal, newVal) ->
     {
       saveButton.setDisable(newVal == null || newVal.trim().isEmpty());
-      lblError.setVisible(false);
-      lblError.setManaged(false);
     });
 
     saveButton.addEventFilter(ActionEvent.ACTION, event ->
     {
-      String name = txtName.getText().trim();
-      if (isNameTaken.test(name))
+      TourRecord record = TourRecord.of(txtName.getText(), currentTour);
+      if (!onSave.test(record))
       {
-        lblError.setText("Маршрут с таким названием уже существует.");
-        lblError.setVisible(true);
-        lblError.setManaged(true);
-        dialogPane.getScene().getWindow().sizeToScene();
         event.consume();
       }
     });
 
-    dialog.setResultConverter(btn ->
-    {
-      if (btn == saveButtonType)
-      {
-        return new TourRecord(txtName.getText().trim(), chkClosed.isSelected(), chkSymmetric.isSelected(), currentTour);
-      }
-
-      return null;
-    });
-
     Platform.runLater(txtName::requestFocus);
-    return dialog.showAndWait();
+    dialog.showAndWait();
   }
 
-  public static Optional<String> showLoadDialog(Window owner, List<TourRecord> tours)
+  public static Optional<TourRecord> showLoadDialog(Window owner, List<TourRecord> tours)
   {
     ButtonType loadButtonType = new ButtonType("Загрузить", ButtonBar.ButtonData.OK_DONE);
-    Dialog<String> dialog = createStyledDialog(owner, "Загрузка маршрута","Выберите маршрут из списка", loadButtonType);
+    Dialog<TourRecord> dialog = createStyledDialog(owner, "Загрузка маршрута","Выберите маршрут из списка", loadButtonType);
 
     TableView<TourRecord> table = createRoutesTable(tours);
     DialogPane dialogPane = dialog.getDialogPane();
@@ -119,7 +96,7 @@ public class TourDialogView
       {
         if (event.getClickCount() == 2 && !row.isEmpty())
         {
-          dialog.setResult(row.getItem().name());
+          dialog.setResult(row.getItem());
           dialog.close();
         }
       });
@@ -130,7 +107,7 @@ public class TourDialogView
     dialog.setResultConverter(btn ->
     {
       TourRecord selected = table.getSelectionModel().getSelectedItem();
-      return (btn == loadButtonType && selected != null) ? selected.name() : null;
+      return (btn == loadButtonType && selected != null) ? selected : null;
     });
 
     Platform.runLater(table::requestFocus);
