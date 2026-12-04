@@ -39,7 +39,48 @@ public class KnightsTourModel
     return rowShift * columnShift == 2;
   }
 
-  public static List<Position> getAvailableMoves(List<Position> previousPositions, Position currentPosition)
+  public boolean tryAddMove(Position position)
+  {
+    if (!tour.isEmpty() && (!isMoveValid(getLastPosition(), position) || tour.contains(position)))
+    {
+      return false;
+    }
+
+    tour.add(position);
+    return true;
+  }
+
+  public void removeLastMove()
+  {
+    tour.removeLast();
+  }
+
+  public void clear()
+  {
+    tour.clear();
+  }
+
+  public boolean isEmpty()
+  {
+    return tour.isEmpty();
+  }
+
+  public int size()
+  {
+    return tour.size();
+  }
+
+  public Position getLastPosition()
+  {
+    return tour.getLast();
+  }
+  
+  public List<Position> getAvailableMoves()
+  {
+    return tour.isEmpty() ? List.of() : getAvailableMoves(tour, tour.getLast());
+  }
+
+  private static List<Position> getAvailableMoves(List<Position> previousPositions, Position currentPosition)
   {
     return Arrays.stream(KNIGHT_MOVES)
       .map(offset -> new Position(currentPosition.row() + offset[0], currentPosition.column() + offset[1]))
