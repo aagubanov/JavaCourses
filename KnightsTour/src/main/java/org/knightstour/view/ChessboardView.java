@@ -13,18 +13,21 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Line;
 import javafx.util.Duration;
+import org.knightstour.model.KnightsTourModel;
 import org.knightstour.model.Position;
 
+import java.util.List;
 import java.util.Objects;
 
 public class ChessboardView
 {
-  private static final int BOARD_DIMENSION = 8;
+  private static final int BOARD_DIMENSION = KnightsTourModel.BOARD_DIMENSION;
   private static final double DEFAULT_CELL_SIZE = 60;
 
   private static final String START_DOT_STYLE = "tour-start-dot";
   private static final String DOT_STYLE = "tour-dot";
   private static final String LINE_STYLE = "tour-line";
+  private static final String VALID_MOVE_HINT_STYLE = "valid-move-hint";
 
   private final GridPane chessboard;
   private final GridPane mask;
@@ -148,7 +151,7 @@ public class ChessboardView
     mask.setStyle("-mask-color: " + hexColor + ";");
   }
 
-  public void highlightCell(Position position, boolean isVisible)
+  public void highlightField(Position position, boolean isVisible)
   {
     fieldMasks[position.row()][position.column()].setVisible(isVisible);
   }
@@ -194,6 +197,41 @@ public class ChessboardView
     Circle dot = new Circle(centerX, centerY, 1.0);
     dot.getStyleClass().add(styleClass);
     tourOverlay.getChildren().addFirst(dot);
+  }
+
+  public void showValidMoves(List<Position> validPositions)
+  {
+    for (javafx.scene.Node node : chessboard.getChildren())
+    {
+      if (node instanceof StackPane field)
+      {
+        Integer row = GridPane.getRowIndex(field);
+        Integer column = GridPane.getColumnIndex(field);
+
+        if (row == null || column == null)
+        {
+          return;
+        }
+
+        Position pos = new Position(row, column);
+        if (!validPositions.contains(pos))
+        {
+          field.getStyleClass().remove(VALID_MOVE_HINT_STYLE);
+        }
+        else if (!field.getStyleClass().contains(VALID_MOVE_HINT_STYLE))
+        {
+          field.getStyleClass().add(VALID_MOVE_HINT_STYLE);
+        }
+      }
+    }
+  }
+
+  public void clearValidMoves()
+  {
+    for (javafx.scene.Node node : chessboard.getChildren())
+    {
+      node.getStyleClass().remove(VALID_MOVE_HINT_STYLE);
+    }
   }
 
   public BooleanProperty maskVisibleProperty()

@@ -138,20 +138,20 @@ public class KnightsTourController
   {
     for (javafx.scene.Node node : chessboard.getChildren())
     {
-      if (node instanceof StackPane cell)
+      if (node instanceof StackPane field)
       {
-        Integer row = GridPane.getRowIndex(cell);
-        Integer column = GridPane.getColumnIndex(cell);
+        Integer row = GridPane.getRowIndex(field);
+        Integer column = GridPane.getColumnIndex(field);
 
         if (row != null && column != null)
         {
-          cell.setOnMouseClicked(event -> handleCellClick(new Position(row, column)));
+          field.setOnMouseClicked(event -> handleFieldClick(new Position(row, column)));
         }
       }
     }
   }
 
-  private void handleCellClick(Position position)
+  private void handleFieldClick(Position position)
   {
     if (!isInputMode)
     {
@@ -164,9 +164,10 @@ public class KnightsTourController
       manualTour.add(position);
 
       chessboardView.resetBoard(position);
-      chessboardView.highlightCell(position, true);
+      chessboardView.highlightField(position, true);
       chessboardView.setFieldLabel(position, 1);
       chessboardView.drawStartPoint(position);
+      showValidMoves(manualTour, position);
 
       return;
     }
@@ -190,9 +191,15 @@ public class KnightsTourController
     manualTour.add(position);
 
     chessboardView.initializeKnightPosition(position);
-    chessboardView.highlightCell(position, true);
+    chessboardView.highlightField(position, true);
     chessboardView.setFieldLabel(position, manualTour.size());
     chessboardView.drawMove(previous, position);
+    showValidMoves(manualTour, position);
+  }
+
+  private void showValidMoves(List<Position> manualTour, Position position)
+  {
+    chessboardView.showValidMoves(KnightsTourModel.getAvailableMoves(manualTour, position));
   }
 
   private void redrawManualTour()
@@ -200,13 +207,14 @@ public class KnightsTourController
     if (manualTour.isEmpty())
     {
       chessboardView.resetBoard(new Position(0, 0));
+      chessboardView.clearValidMoves();
       knightField.setVisible(false);
       return;
     }
 
     Position start = manualTour.getFirst();
     chessboardView.resetBoard(start);
-    chessboardView.highlightCell(start, true);
+    chessboardView.highlightField(start, true);
     chessboardView.setFieldLabel(start, 1);
     chessboardView.drawStartPoint(start);
 
@@ -215,12 +223,13 @@ public class KnightsTourController
       Position previous = manualTour.get(i - 1);
       Position next = manualTour.get(i);
 
-      chessboardView.highlightCell(next, true);
+      chessboardView.highlightField(next, true);
       chessboardView.setFieldLabel(next, i + 1);
       chessboardView.drawMove(previous, next);
     }
 
     chessboardView.initializeKnightPosition(manualTour.getLast());
+    chessboardView.showValidMoves(KnightsTourModel.getAvailableMoves(manualTour, manualTour.getLast()));
   }
 
   private void playTour(List<Position> tour)
@@ -235,7 +244,7 @@ public class KnightsTourController
 
     initialDelay.setOnFinished(e ->
     {
-      chessboardView.highlightCell(start, true);
+      chessboardView.highlightField(start, true);
       chessboardView.setFieldLabel(start, 1);
       chessboardView.drawStartPoint(start);
     });
@@ -253,7 +262,7 @@ public class KnightsTourController
 
       delay.setOnFinished(e ->
       {
-        chessboardView.highlightCell(next, true);
+        chessboardView.highlightField(next, true);
         chessboardView.setFieldLabel(next, fieldNumber);
         chessboardView.drawMove(previous, next);
       });
@@ -370,7 +379,10 @@ public class KnightsTourController
     if (!manualTour.isEmpty())
     {
       KnightsTourModel.setTour(List.copyOf(manualTour));
+
       chessboardView.resetBoard(manualTour.getFirst());
+      chessboardView.clearValidMoves();
+
       isTourLoaded = true;
       btnSave.setDisable(false);
     }

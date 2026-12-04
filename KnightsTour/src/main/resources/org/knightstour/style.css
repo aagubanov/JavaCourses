@@ -151,3 +151,10 @@
   -fx-font-size: 12px;
   -fx-font-weight: bold;
 }
+
+.valid-move-hint
+{
+  -fx-background-color: rgba(46, 125, 50, 0.45);
+  -fx-border-color: #2e7d32;
+  -fx-border-width: 2;
+}
