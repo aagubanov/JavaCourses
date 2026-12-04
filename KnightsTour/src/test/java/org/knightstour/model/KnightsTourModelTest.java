@@ -47,7 +47,9 @@ class KnightsTourModelTest
   @Test
   void getAvailableMoves_topLeftCorner_returnsTwoMoves()
   {
-    List<Position> moves = KnightsTourModel.getAvailableMoves(List.of(), new Position(0, 0));
+    KnightsTourModel knightsTourModel = new KnightsTourModel();
+    knightsTourModel.tryAddMove(new Position(0, 0));
+    List<Position> moves = knightsTourModel.getAvailableMoves();
 
     assertEquals(2, moves.size(), "Из угла должно быть доступно два поля");
     assertTrue(moves.containsAll(List.of(new Position(1, 2), new Position(2, 1))), "Не все доступные поля найдены");
@@ -56,7 +58,9 @@ class KnightsTourModelTest
   @Test
   void getAvailableMoves_bottomRightCorner_doesNotExceedBoardBounds()
   {
-    List<Position> moves = KnightsTourModel.getAvailableMoves(List.of(), new Position(7, 7));
+    KnightsTourModel knightsTourModel = new KnightsTourModel();
+    knightsTourModel.tryAddMove(new Position(7, 7));
+    List<Position> moves = knightsTourModel.getAvailableMoves();
 
     assertEquals(2, moves.size(), "Из угла должно быть доступно два поля");
     assertTrue(moves.containsAll(List.of(new Position(5, 6), new Position(6, 5))), "Не все доступные поля найдены");
@@ -65,10 +69,9 @@ class KnightsTourModelTest
   @Test
   void getAvailableMoves_excludesVisitedCells()
   {
-    Position start = new Position(0, 0);
-    List<Position> visited = List.of(start, new Position(1, 2));
-
-    List<Position> moves = KnightsTourModel.getAvailableMoves(visited, start);
+    KnightsTourModel knightsTourModel = new KnightsTourModel();
+    knightsTourModel.setTour(List.of(new Position(1, 2), new Position(0, 0)));
+    List<Position> moves = knightsTourModel.getAvailableMoves();
 
     assertEquals(1, moves.size(), "Должно быть доступно одно поле");
     assertEquals(new Position(2, 1), moves.getFirst(), "Доступное поле не найдено");
