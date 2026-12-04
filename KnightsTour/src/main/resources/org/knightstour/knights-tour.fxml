@@ -283,6 +283,7 @@
       <HBox alignment="CENTER" styleClass="bottom-bar" BorderPane.alignment="CENTER">
          <Button fx:id="btnLoad" text="Загрузить" styleClass="action-button" onAction="#onLoadClick" />
          <Button fx:id="btnInput" text="Ввести" styleClass="action-button" onAction="#onInputClick" />
+         <Button fx:id="btnClear" text="Очистить" styleClass="action-button" onAction="#onClearClick" disable="true" />
          <Button fx:id="btnSave" text="Сохранить" styleClass="action-button" onAction="#onSaveClick" disable="true" />
       </HBox>
    </bottom>

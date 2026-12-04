@@ -68,13 +68,16 @@ public class KnightsTourController
   private StackPane knightField;
 
   @FXML
-  public Button btnLoad;
+  private Button btnLoad;
 
   @FXML
-  public Button btnInput;
+  private Button btnInput;
 
   @FXML
-  public Button btnSave;
+  private Button btnSave;
+
+  @FXML
+  private Button btnClear;
 
   private final TourDataModel tourDataModel = new TourDataModel();
   private final SequentialTransition animation = new SequentialTransition();
@@ -162,6 +165,7 @@ public class KnightsTourController
     {
       // First field
       manualTour.add(position);
+      btnClear.setDisable(false);
 
       chessboardView.resetBoard(position);
       chessboardView.highlightField(position, true);
@@ -178,6 +182,8 @@ public class KnightsTourController
     {
       // Repeated click on the last entered field
       manualTour.removeLast();
+      btnClear.setDisable(manualTour.isEmpty());
+
       redrawManualTour();
       return;
     }
@@ -229,7 +235,11 @@ public class KnightsTourController
     }
 
     chessboardView.initializeKnightPosition(manualTour.getLast());
-    chessboardView.showValidMoves(KnightsTourModel.getAvailableMoves(manualTour, manualTour.getLast()));
+
+    if (isInputMode)
+    {
+      chessboardView.showValidMoves(KnightsTourModel.getAvailableMoves(manualTour, manualTour.getLast()));
+    }
   }
 
   private void playTour(List<Position> tour)
@@ -325,11 +335,16 @@ public class KnightsTourController
         tourDataModel.selectByName(selectedName).ifPresent(route ->
         {
           animation.stop();
+          manualTour.clear();
           KnightsTourModel.setTour(route.path());
+
           chessboardView.resetBoard(route.path().getFirst());
+          chessboardView.clearValidMoves();
 
           isTourLoaded = true;
           updateButtonStates(animation.getStatus());
+
+          btnClear.setDisable(false);
           btnSave.setDisable(false);
         });
       }
@@ -345,7 +360,7 @@ public class KnightsTourController
   {
     if (!isInputMode)
     {
-      initializeInputMode();
+      enterInputMode();
     }
     else
     {
@@ -353,16 +368,25 @@ public class KnightsTourController
     }
   }
 
-  private void initializeInputMode()
+  private void enterInputMode()
   {
     animation.stop();
     isInputMode = true;
-    manualTour.clear();
 
-    chessboardView.resetBoard(new Position(0, 0));
-    knightField.setVisible(false);
+    if (manualTour.isEmpty())
+    {
+      chessboardView.resetBoard(new Position(0, 0));
+      knightField.setVisible(false);
+      chessboardView.clearValidMoves();
+    }
+    else
+    {
+      redrawManualTour();
+    }
 
     btnInput.setText("Готово");
+    btnClear.setDisable(manualTour.isEmpty());
+
     btnStart.setDisable(true);
     btnPause.setDisable(true);
     btnStop.setDisable(true);
@@ -375,23 +399,46 @@ public class KnightsTourController
     isInputMode = false;
     btnInput.setText("Ввести");
     btnLoad.setDisable(false);
+    chessboardView.clearValidMoves();
 
     if (!manualTour.isEmpty())
     {
       KnightsTourModel.setTour(List.copyOf(manualTour));
 
-      chessboardView.resetBoard(manualTour.getFirst());
-      chessboardView.clearValidMoves();
-
       isTourLoaded = true;
+      btnClear.setDisable(false);
       btnSave.setDisable(false);
     }
     else
     {
-      btnSave.setDisable(!isTourLoaded);
+      isTourLoaded = false;
+      btnClear.setDisable(true);
+      btnSave.setDisable(true);
     }
 
     updateButtonStates(animation.getStatus());
+  }
+
+  @FXML
+  private void onClearClick()
+  {
+    animation.stop();
+
+    manualTour.clear();
+    KnightsTourModel.setTour(List.of());
+
+    chessboardView.resetBoard(new Position(0, 0));
+    knightField.setVisible(false);
+    chessboardView.clearValidMoves();
+
+    btnClear.setDisable(true);
+    btnSave.setDisable(true);
+
+    if (!isInputMode)
+    {
+      isTourLoaded = false;
+      updateButtonStates(animation.getStatus());
+    }
   }
 
   @FXML
