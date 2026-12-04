@@ -6,6 +6,7 @@ import java.util.List;
 public class KnightsTourModel
 {
   public static final int BOARD_DIMENSION = 8;
+  private static final int FIELD_COUNT = BOARD_DIMENSION * BOARD_DIMENSION;
 
   private static final int[][] KNIGHT_MOVES =
   {
@@ -62,12 +63,12 @@ public class KnightsTourModel
 
   private static boolean isCoordinateInvalid(int coordinate)
   {
-    return coordinate < 0 || coordinate > BOARD_DIMENSION;
+    return coordinate < 0 || coordinate >= BOARD_DIMENSION;
   }
 
   public static boolean isClosed(List<Position> path)
   {
-    if (path.size() != BOARD_DIMENSION * BOARD_DIMENSION)
+    if (path.size() != FIELD_COUNT)
     {
       return false;
     }
@@ -79,12 +80,12 @@ public class KnightsTourModel
 
   public static boolean isSymmetric(List<Position> path)
   {
-    if (path.size() != BOARD_DIMENSION * BOARD_DIMENSION)
+    if (path.size() != FIELD_COUNT)
     {
       return false;
     }
 
-    for (int i = 0; i < BOARD_DIMENSION / 2; i++)
+    for (int i = 0; i < FIELD_COUNT / 2; i++)
     {
       Position pos1 = path.get(i);
       Position pos2 = path.get(i + 32);
