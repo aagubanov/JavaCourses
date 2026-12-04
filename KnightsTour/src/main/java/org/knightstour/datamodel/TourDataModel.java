@@ -4,8 +4,9 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Optional;
 import java.util.stream.Collectors;
+
+import org.knightstour.model.KnightsTourModel;
 import org.knightstour.model.Position;
 
 public class TourDataModel
@@ -18,16 +19,13 @@ public class TourDataModel
   private static final String IS_SYMMETRIC_FIELD = "isSymmetric";
   private static final String PATH_FIELD = "path";
 
-  private static final String SELECT_ALL = String.format("SELECT %s, %s, %s FROM %s ORDER BY %s ASC", NAME_FIELD, IS_CLOSED_FIELD, IS_SYMMETRIC_FIELD, TABLE_NAME, NAME_FIELD);
+  private static final String SELECT_ALL = String.format("SELECT %s, %s, %s, %s FROM %s ORDER BY %s ASC", NAME_FIELD, IS_CLOSED_FIELD, IS_SYMMETRIC_FIELD, PATH_FIELD, TABLE_NAME, NAME_FIELD);
   private static final String SELECT_SINGLE = String.format("SELECT 1 FROM %s WHERE %s = ? LIMIT 1", TABLE_NAME, NAME_FIELD);
   private static final String SELECT_BY_NAME = String.format("SELECT %s, %s, %s, %s FROM %s WHERE %s = ?", NAME_FIELD, IS_CLOSED_FIELD, IS_SYMMETRIC_FIELD, PATH_FIELD, TABLE_NAME, NAME_FIELD);
   private static final String INSERT = String.format("INSERT INTO %s (%s, %s, %s, %s) VALUES (?, ?, ?, ?)", TABLE_NAME, NAME_FIELD, IS_CLOSED_FIELD, IS_SYMMETRIC_FIELD, PATH_FIELD);
 
   private static final String DELIMITER = ",";
-
-  public TourDataModel()
-  {
-  }
+  private static final int BOARD_DIMENSION = KnightsTourModel.BOARD_DIMENSION;
 
   public List<TourRecord> selectAll() throws SQLException
   {
@@ -40,9 +38,9 @@ public class TourDataModel
       while (resultSet.next())
       {
         String name = resultSet.getString(NAME_FIELD);
-        boolean isClosed = resultSet.getInt(IS_CLOSED_FIELD) == 1;
-        boolean isSymmetric = resultSet.getInt(IS_SYMMETRIC_FIELD) == 1;
-        List<Position> tour = List.of();
+        boolean isClosed = resultSet.getBoolean(IS_CLOSED_FIELD);
+        boolean isSymmetric = resultSet.getBoolean(IS_SYMMETRIC_FIELD);
+        List<Position> tour = deserializePath(resultSet.getString(PATH_FIELD));
 
         result.add(new TourRecord(name, isClosed, isSymmetric, tour));
       }
@@ -65,7 +63,7 @@ public class TourDataModel
     }
   }
 
-  public Optional<TourRecord> selectByName(String name) throws SQLException
+  public TourRecord selectByName(String name) throws SQLException
   {
     try (Connection conn = DriverManager.getConnection(CONNECTION_STRING);
          PreparedStatement command = conn.prepareStatement(SELECT_BY_NAME))
@@ -76,15 +74,16 @@ public class TourDataModel
       {
         if (resultSet.next())
         {
-          boolean isClosed = resultSet.getInt(IS_CLOSED_FIELD) == 1;
-          boolean isSymmetric = resultSet.getInt(IS_SYMMETRIC_FIELD) == 1;
+          boolean isClosed = resultSet.getBoolean(IS_CLOSED_FIELD);
+          boolean isSymmetric = resultSet.getBoolean(IS_SYMMETRIC_FIELD);
           List<Position> path = deserializePath(resultSet.getString(PATH_FIELD));
 
-          return Optional.of(new TourRecord(name, isClosed, isSymmetric, path));
+          return new TourRecord(name, isClosed, isSymmetric, path);
         }
       }
     }
-    return Optional.empty();
+
+    throw new SQLException();
   }
 
   public void save(TourRecord tour) throws SQLException
@@ -93,8 +92,8 @@ public class TourDataModel
          PreparedStatement command = conn.prepareStatement(INSERT))
     {
       command.setString(1, tour.name().trim());
-      command.setInt(2, tour.isClosed() ? 1 : 0);
-      command.setInt(3, tour.isSymmetric() ? 1 : 0);
+      command.setBoolean(2, tour.isClosed());
+      command.setBoolean(3, tour.isSymmetric());
       command.setString(4, serializePath(tour.path()));
       command.executeUpdate();
     }
@@ -107,7 +106,7 @@ public class TourDataModel
 
   private String positionToString(Position position)
   {
-    return String.valueOf(position.row() * 8 + position.column());
+    return String.valueOf(position.row() * BOARD_DIMENSION + position.column());
   }
 
   private List<Position> deserializePath(String pathString)
@@ -117,6 +116,6 @@ public class TourDataModel
 
   private Position stringToPosition(int fieldIndex)
   {
-    return new Position(fieldIndex / 8, fieldIndex % 8);
+    return new Position(fieldIndex / BOARD_DIMENSION, fieldIndex % BOARD_DIMENSION);
   }
 }

@@ -332,21 +332,20 @@ public class KnightsTourController
     TourDialogView.showLoadDialog(owner, tours).ifPresent(selectedName ->
     {
       try {
-        tourDataModel.selectByName(selectedName).ifPresent(route ->
-        {
-          animation.stop();
-          manualTour.clear();
-          KnightsTourModel.setTour(route.path());
+        TourRecord tourRecord = tourDataModel.selectByName(selectedName);
 
-          chessboardView.resetBoard(route.path().getFirst());
-          chessboardView.clearValidMoves();
+        animation.stop();
+        manualTour.clear();
+        KnightsTourModel.setTour(tourRecord.path());
 
-          isTourLoaded = true;
-          updateButtonStates(animation.getStatus());
+        chessboardView.resetBoard(tourRecord.path().getFirst());
+        chessboardView.clearValidMoves();
 
-          btnClear.setDisable(false);
-          btnSave.setDisable(false);
-        });
+        isTourLoaded = true;
+        updateButtonStates(animation.getStatus());
+
+        btnClear.setDisable(false);
+        btnSave.setDisable(false);
       }
       catch (SQLException e)
       {
