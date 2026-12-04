@@ -1,9 +1,19 @@
 package org.knightstour.datamodel;
 
+import org.knightstour.model.KnightsTourModel;
 import org.knightstour.model.Position;
 
 import java.util.List;
 
 public record TourRecord(String name, boolean isClosed, boolean isSymmetric, List<Position> path)
 {
+  public static TourRecord of(String name, List<Position> path)
+  {
+    return new TourRecord(
+      name.trim(),
+      KnightsTourModel.isClosed(path),
+      KnightsTourModel.isSymmetric(path),
+      List.copyOf(path)
+    );
+  }
 }

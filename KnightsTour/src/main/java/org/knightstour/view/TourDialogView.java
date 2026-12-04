@@ -6,6 +6,7 @@ import javafx.event.ActionEvent;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.stage.Window;
+import org.knightstour.model.KnightsTourModel;
 import org.knightstour.model.Position;
 import org.knightstour.datamodel.TourRecord;
 
@@ -28,8 +29,18 @@ public class TourDialogView
     txtName.setPromptText("Например: Мой любимый обход");
     txtName.setPrefWidth(260);
 
+    boolean isClosed = KnightsTourModel.isClosed(currentTour);
+    boolean isSymmetric = KnightsTourModel.isSymmetric(currentTour);
+
     CheckBox chkClosed = new CheckBox("Замкнутый маршрут");
+    chkClosed.setSelected(isClosed);
+    chkClosed.setDisable(true);
+    chkClosed.getStyleClass().add("readonly-checkbox");
+
     CheckBox chkSymmetric = new CheckBox("Симметричный маршрут");
+    chkSymmetric.setSelected(isSymmetric);
+    chkSymmetric.setDisable(true);
+    chkSymmetric.getStyleClass().add("readonly-checkbox");
 
     Label lblError = new Label();
     lblError.getStyleClass().add(ERROR_STYLE);

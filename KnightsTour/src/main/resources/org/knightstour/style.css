@@ -158,3 +158,13 @@
   -fx-border-color: #2e7d32;
   -fx-border-width: 2;
 }
+
+.readonly-checkbox:disabled
+{
+  -fx-opacity: 0.9;
+}
+
+.readonly-checkbox:disabled .text
+{
+  -fx-fill: #3e2723;
+}

@@ -64,4 +64,37 @@ public class KnightsTourModel
   {
     return coordinate < 0 || coordinate > BOARD_DIMENSION;
   }
+
+  public static boolean isClosed(List<Position> path)
+  {
+    if (path.size() != BOARD_DIMENSION * BOARD_DIMENSION)
+    {
+      return false;
+    }
+
+    Position first = path.getFirst();
+    Position last = path.getLast();
+    return isMoveValid(last, first);
+  }
+
+  public static boolean isSymmetric(List<Position> path)
+  {
+    if (path.size() != BOARD_DIMENSION * BOARD_DIMENSION)
+    {
+      return false;
+    }
+
+    for (int i = 0; i < BOARD_DIMENSION / 2; i++)
+    {
+      Position pos1 = path.get(i);
+      Position pos2 = path.get(i + 32);
+
+      if (pos2.row() != 7 - pos1.row() || pos2.column() != 7 - pos1.column())
+      {
+        return false;
+      }
+    }
+
+    return true;
+  }
 }
