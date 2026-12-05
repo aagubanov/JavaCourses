@@ -85,7 +85,7 @@ public class KnightsTourController
   private ChessboardView chessboardView;
 
   private boolean isInputMode = false;
-  private boolean isTourLoaded = false;
+  private String currentTourName = "";
 
   @FXML
   public void initialize()
@@ -325,12 +325,7 @@ public class KnightsTourController
       return;
     }
 
-    TourDialogView.showLoadDialog(owner, tours).ifPresent(tourRecord ->
-    {
-      knightsTourModel.setTour(tourRecord.path());
-      isTourLoaded = true;
-      resetBoardAndState();
-    });
+    TourDialogView.showLoadDialog(owner, tours).ifPresent(this::setTourState);
   }
 
   private void resetBoardAndState()
@@ -376,11 +371,9 @@ public class KnightsTourController
     animation.stop();
     isInputMode = true;
 
-    if (isTourLoaded || knightsTourModel.isEmpty() || knightsTourModel.isComplete())
+    if (knightsTourModel.isEmpty() || knightsTourModel.isComplete())
     {
-      knightsTourModel.clear();
-      isTourLoaded = false;
-      resetBoardAndState();
+      setTourState(null);
     }
     else
     {
@@ -395,6 +388,22 @@ public class KnightsTourController
     btnStop.setDisable(true);
     btnLoad.setDisable(true);
     btnSave.setDisable(true);
+  }
+
+  private void setTourState(TourRecord tourRecord)
+  {
+    if (tourRecord == null || tourRecord.path().isEmpty())
+    {
+      knightsTourModel.clear();
+      currentTourName = "";
+    }
+    else
+    {
+      knightsTourModel.setTour(tourRecord.path());
+      currentTourName = tourRecord.name();
+    }
+
+    resetBoardAndState();
   }
 
   private void finalizeInput()
@@ -414,9 +423,7 @@ public class KnightsTourController
   @FXML
   private void onClearClick()
   {
-    knightsTourModel.clear();
-    isTourLoaded = false;
-    resetBoardAndState();
+    setTourState(null);
   }
 
   @FXML
@@ -425,11 +432,12 @@ public class KnightsTourController
     Window owner = btnSave.getScene().getWindow();
     List<Position> currentTour = knightsTourModel.getTour();
 
-    TourDialogView.showSaveDialog(owner, currentTour, tour ->
+    TourDialogView.showSaveDialog(owner, currentTour, currentTourName, tour ->
     {
       try
       {
         tourDataModel.save(tour);
+        currentTourName = tour.name();
         TourDialogView.showAlert(owner, Alert.AlertType.INFORMATION, "Успешно", "Маршрут \"" + tour.name() + "\" сохранён.");
         return true;
       }

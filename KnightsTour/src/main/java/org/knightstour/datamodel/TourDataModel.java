@@ -19,8 +19,13 @@ public class TourDataModel
   private static final String IS_SYMMETRIC_FIELD = "isSymmetric";
   private static final String PATH_FIELD = "path";
 
-  private static final String SELECT_ALL = String.format("SELECT %s, %s, %s, %s FROM %s ORDER BY %s ASC", NAME_FIELD, IS_CLOSED_FIELD, IS_SYMMETRIC_FIELD, PATH_FIELD, TABLE_NAME, NAME_FIELD);
-  private static final String INSERT = String.format("INSERT INTO %s (%s, %s, %s, %s) VALUES (?, ?, ?, ?)", TABLE_NAME, NAME_FIELD, IS_CLOSED_FIELD, IS_SYMMETRIC_FIELD, PATH_FIELD);
+  private static final String SELECT_ALL = String.format("SELECT %s, %s, %s, %s FROM %s ORDER BY %s ASC",
+    NAME_FIELD, IS_CLOSED_FIELD, IS_SYMMETRIC_FIELD, PATH_FIELD, TABLE_NAME, NAME_FIELD);
+  private static final String INSERT = String.format("INSERT INTO %s (%s, %s, %s, %s) VALUES (?, ?, ?, ?) " +
+    "ON CONFLICT(%s) DO UPDATE SET %s = excluded.%s, %s = excluded.%s, %s = excluded.%s",
+    TABLE_NAME, NAME_FIELD, IS_CLOSED_FIELD, IS_SYMMETRIC_FIELD, PATH_FIELD, NAME_FIELD,
+    IS_CLOSED_FIELD, IS_CLOSED_FIELD, IS_SYMMETRIC_FIELD, IS_SYMMETRIC_FIELD, PATH_FIELD, PATH_FIELD
+  );
 
   private static final String DELIMITER = ",";
   private static final int BOARD_DIMENSION = KnightsTourModel.BOARD_DIMENSION;

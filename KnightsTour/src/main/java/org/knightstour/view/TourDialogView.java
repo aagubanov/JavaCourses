@@ -19,12 +19,12 @@ public class TourDialogView
   private static final String SAVE_DIALOG_STYLE = "save-dialog";
   private static final String ACTION_BUTTON_STYLE ="action-button";
 
-  public static void showSaveDialog(Window owner, List<Position> currentTour, Predicate<TourRecord> onSave)
+  public static void showSaveDialog(Window owner, List<Position> currentTour, String initialName, Predicate<TourRecord> onSave)
   {
     ButtonType saveButtonType = new ButtonType("Сохранить", ButtonBar.ButtonData.OK_DONE);
     Dialog<Void> dialog = createStyledDialog(owner, "Сохранение маршрута","Укажите название и свойства маршрута", saveButtonType);
 
-    TextField txtName = new TextField();
+    TextField txtName = new TextField(initialName);
     txtName.setPromptText("Например: Мой любимый обход");
     txtName.setPrefWidth(260);
 
@@ -53,7 +53,7 @@ public class TourDialogView
     dialogPane.setContent(grid);
 
     Button saveButton = (Button)dialogPane.lookupButton(saveButtonType);
-    saveButton.setDisable(true);
+    saveButton.setDisable(txtName.getText().trim().isEmpty());
 
     txtName.textProperty().addListener((obs, oldVal, newVal) ->
     {
@@ -69,7 +69,12 @@ public class TourDialogView
       }
     });
 
-    Platform.runLater(txtName::requestFocus);
+    Platform.runLater(() ->
+    {
+      txtName.requestFocus();
+      txtName.selectAll();
+    });
+
     dialog.showAndWait();
   }
 
